@@ -5,6 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { expect, test } from "vitest";
 import { bookTickets } from "../src/bookings/bookTickets.js";
 import { cancelBooking } from "../src/bookings/cancelBooking.js";
+import { openDatabase } from "../src/db/openDatabase.js";
 
 function withBookingDatabase(
   run: (db: DatabaseSync, userId: number, eventId: number) => void,
@@ -13,28 +14,8 @@ function withBookingDatabase(
   const filename = join(directory, "booking.sqlite");
 
   try {
-    const db = new DatabaseSync(filename);
+    const db = openDatabase(filename);
     try {
-      db.exec(`
-        CREATE TABLE users (
-          id INTEGER PRIMARY KEY
-        );
-        CREATE TABLE events (
-          id INTEGER PRIMARY KEY,
-          starts_at TEXT NOT NULL,
-          seats_remaining INTEGER NOT NULL,
-          ticket_price_cents INTEGER NOT NULL
-        );
-        CREATE TABLE bookings (
-          id INTEGER PRIMARY KEY,
-          user_id INTEGER NOT NULL REFERENCES users(id),
-          event_id INTEGER NOT NULL REFERENCES events(id),
-          quantity INTEGER NOT NULL,
-          total_price_cents INTEGER NOT NULL,
-          status TEXT NOT NULL,
-          booked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-        );
-      `);
 
       const userId = 1;
       const eventId = 10;
