@@ -204,7 +204,7 @@ test("cancelling a booking restores the seats and updates the booking status", (
   });
 });
 
-test("rejects cancellation after the event starts without changing the booking or seats", () => {
+test("rejects cancellation after the event starts", () => {
   withBookingDatabase((db, userId, eventId) => {
     const booking = bookTickets(db, userId, eventId, 2);
 
@@ -227,5 +227,29 @@ test("rejects cancellation after the event starts without changing the booking o
       .prepare("SELECT seats_remaining FROM events WHERE id = ?")
       .get(eventId);
     expect(event?.seats_remaining).toBe(3);
+  });
+});
+
+test("cancelling twice restores the seats only once", () => {
+  withBookingDatabase((db, userId, eventId) => {
+    const booking = bookTickets(db, userId, eventId, 2);
+
+    cancelBooking(db, userId, booking.id);
+    
+    function cancelAgain() {
+      cancelBooking(db, userId, booking.id);
+    }
+
+    expect(cancelAgain).toThrow("Booking is already cancelled");
+
+    const savedBooking = db
+      .prepare("SELECT status FROM bookings WHERE id = ?")
+      .get(booking.id);
+    expect(savedBooking?.status).toBe("cancelled");
+
+    const event = db
+      .prepare("SELECT seats_remaining FROM events WHERE id = ?")
+      .get(eventId);
+    expect(event?.seats_remaining).toBe(5);
   });
 });
