@@ -235,7 +235,7 @@ test("cancelling twice restores the seats only once", () => {
     const booking = bookTickets(db, userId, eventId, 2);
 
     cancelBooking(db, userId, booking.id);
-    
+
     function cancelAgain() {
       cancelBooking(db, userId, booking.id);
     }
@@ -251,5 +251,32 @@ test("cancelling twice restores the seats only once", () => {
       .prepare("SELECT seats_remaining FROM events WHERE id = ?")
       .get(eventId);
     expect(event?.seats_remaining).toBe(5);
+  });
+});
+
+test("only the booking owner can cancel their booking", () => {
+  withBookingDatabase((db, userId, eventId) => {
+    const booking = bookTickets(db, userId, eventId, 2);
+
+    const otherUserId = 2;
+    db.prepare("INSERT INTO users (id) VALUES (?)").run(otherUserId);
+
+    function cancelByOtherUser() {
+      cancelBooking(db, otherUserId, booking.id);
+    }
+    
+    expect(cancelByOtherUser).toThrow(
+      "Booking not found or user does not have permission to cancel this booking",
+    );
+
+    const savedBooking = db
+      .prepare("SELECT status FROM bookings WHERE id = ?")
+      .get(booking.id);
+    expect(savedBooking?.status).toBe("confirmed");
+    
+    const event = db
+      .prepare("SELECT seats_remaining FROM events WHERE id = ?")
+      .get(eventId);
+    expect(event?.seats_remaining).toBe(3);
   });
 });
