@@ -5,38 +5,38 @@ export function cancelBooking(
   userId: number,
   bookingId: number,
 ): { id: number; status: "cancelled" } {
-  // compare both users are same
-  const booking = db
-    .prepare(
-      "SELECT user_id, event_id, quantity, status FROM bookings WHERE  id = ? AND user_id =?",
-    )
-    .get(bookingId, userId) as
-    | { user_id: number; event_id: number; quantity: number; status: string }
-    | undefined;
-  if (!booking) {
-    throw new Error(
-      "Booking not found or user does not have permission to cancel this booking",
-    );
-  }
-
-  const event = db
-    .prepare("SELECT starts_at FROM events WHERE id = ?")
-    .get(booking.event_id) as { starts_at: string } | undefined;
-
-  if (!event) {
-    throw new Error("Event not found");
-  }
-
-  if (Date.parse(event.starts_at) <= Date.now()) {
-    throw new Error("Event has already started, cannot cancel booking");
-  }
-
-  if (booking.status === "cancelled") {
-    throw new Error("Booking is already cancelled");
-  }
-
   db.exec("BEGIN IMMEDIATE");
   try {
+    // compare both users are same
+    const booking = db
+      .prepare(
+        "SELECT user_id, event_id, quantity, status FROM bookings WHERE  id = ? AND user_id =?",
+      )
+      .get(bookingId, userId) as
+      | { user_id: number; event_id: number; quantity: number; status: string }
+      | undefined;
+    if (!booking) {
+      throw new Error(
+        "Booking not found or user does not have permission to cancel this booking",
+      );
+    }
+
+    const event = db
+      .prepare("SELECT starts_at FROM events WHERE id = ?")
+      .get(booking.event_id) as { starts_at: string } | undefined;
+
+    if (!event) {
+      throw new Error("Event not found");
+    }
+
+    if (Date.parse(event.starts_at) <= Date.now()) {
+      throw new Error("Event has already started, cannot cancel booking");
+    }
+
+    if (booking.status === "cancelled") {
+      throw new Error("Booking is already cancelled");
+    }
+
     // update booking status to cancelled
     db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(
       bookingId,
