@@ -203,3 +203,29 @@ test("cancelling a booking restores the seats and updates the booking status", (
     expect(event?.seats_remaining).toBe(5);
   });
 });
+
+test("rejects cancellation after the event starts without changing the booking or seats", () => {
+  withBookingDatabase((db, userId, eventId) => {
+    const booking = bookTickets(db, userId, eventId, 2);
+
+    // Manually set the event's start time to a past date
+    db.prepare("UPDATE events SET starts_at = ? WHERE id = ?").run(
+      new Date(Date.now() - 86_400_000).toISOString(),
+      eventId,
+    );
+
+    expect(() => cancelBooking(db, userId, booking.id)).toThrow(
+      "Event has already started, cannot cancel booking",
+    );
+
+    const savedBooking = db
+      .prepare("SELECT status FROM bookings WHERE id = ?")
+      .get(booking.id);
+    expect(savedBooking?.status).toBe("confirmed");
+
+    const event = db
+      .prepare("SELECT seats_remaining FROM events WHERE id = ?")
+      .get(eventId);
+    expect(event?.seats_remaining).toBe(3);
+  });
+});

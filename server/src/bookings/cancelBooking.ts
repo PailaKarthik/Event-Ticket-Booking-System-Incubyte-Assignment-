@@ -19,6 +19,18 @@ export function cancelBooking(
     );
   }
 
+  const event = db
+    .prepare("SELECT starts_at FROM events WHERE id = ?")
+    .get(booking.event_id) as { starts_at: string } | undefined;
+
+  if (!event) {
+    throw new Error("Event not found");
+  }
+
+  if (Date.parse(event.starts_at) <= Date.now()) {
+    throw new Error("Event has already started, cannot cancel booking");
+  }
+
   if (booking.status === "cancelled") {
     throw new Error("Booking is already cancelled");
   }
