@@ -1,4 +1,11 @@
 import express from 'express';
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { openDatabase } from "./src/db/openDatabase.ts";
+
+const dataDirectory = join(import.meta.dirname, "data");
+mkdirSync(dataDirectory, { recursive: true });
+const db = openDatabase(join(dataDirectory, "event-booking.sqlite"));
 
 const app = express();
 const port = 3000;
