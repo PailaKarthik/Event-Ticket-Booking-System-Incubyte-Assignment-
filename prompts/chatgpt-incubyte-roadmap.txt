@@ -1,0 +1,905 @@
+ChatGPT — Incubyte Interview Preparation Roadmap
+
+User / prompt
+this is the JD, and there is pre placement talk today. 
+
+so whatever i want to be ready for this, you know my skills and you know my resume, but i want perform better in this, what should i need to learn additionally suggest the resource like a video and practical work to apply those and all.
+
+remember what should i mostly focus for interviews
+
+"Hi [redacted name],
+
+Thank you for your interest in the Software Craftsperson Apprentice at Incubyte.
+
+We're pleased to inform you that your profile has been shortlisted, and we'd love to invite you to our upcoming Pre-Placement Talk!
+
+Join us to learn more about Incubyte, the opportunity, and our interview process. You'll also get a chance to interact with our team and get your technical questions answered.
+
+Meeting Details:
+Date: 10th December 2026
+Time: 5:30 pm IST
+Meeting Link: Link
+Meeting ID: [redacted]
+Passcode: [redacted]
+
+You can also explore the detailed Job Description here:
+Job Description: Software Craftsperson Apprenticeship JD
+
+We look forward to meeting you and helping you understand what lies ahead in the selection process.
+See you there!
+
+Best Regards,
+Incubyte
+
+"
+
+this is the mail they sent and make sure to ready me to crack the rounds clearly. today there would be a session i will again inform you clearly what they said and all.
+
+[User attached 1 file; file contents were not included]
+
+Assistant
+# Incubyte Interview Preparation Roadmap
+
+[redacted name], after reviewing the complete JD, I would approach Incubyte differently from a typical software developer placement interview.
+
+**Your biggest advantage is your practical development experience and problem-solving ability. Your biggest potential weakness is demonstrating disciplined software engineering practices rather than simply building working applications.**
+
+Incubyte explicitly emphasizes how software is built, not just what is built. Test-driven development, clean code, pair programming, code reviews, extreme ownership and AI-assisted development with testing discipline are central to this role. fileciteturn0file0L77-L124
+
+You already have substantial exposure to full-stack development, freelancing, hackathons and competitive programming. I would not recommend spending most of your preparation time learning another frontend or backend framework.
+
+## 1\. Your current skills vs. Incubyte's requirements
+
+Based on your previously shared skills and projects\:
+
+| Skill | Your estimated level | Preparation priority |
+|--------|--------|--------|
+| DSA and problem-solving | Strong | Medium |
+| Python | Strong | Low |
+| React and JavaScript | Strong | Low |
+| REST APIs | Strong | Low |
+| Git and GitHub | Good | Medium |
+| SQL and databases | Good | Medium |
+| Java fundamentals | Basic | High |
+| OOP and SOLID principles | Needs assessment | High |
+| Test-Driven Development (TDD) | Not demonstrated | Critical |
+| Unit and integration testing | Needs assessment | Critical |
+| Clean code and refactoring | Needs assessment | Critical |
+| Extreme Programming (XP) | Needs preparation | High |
+| Pair programming | Needs practice | High |
+| AI-assisted development | Experienced | High — testing discipline |
+| Ruby on Rails | Not demonstrated | Low initially |
+| CI/CD fundamentals | Needs assessment | Medium |
+
+These are preparation estimates, not verified assessments of your proficiency.
+
+## 2\. Where you should spend your preparation time
+
+Recommended preparation allocation — not official interview weightage
+
+With your previously reported LeetCode Knight rating and 1,200+ solved problems, spending another week exclusively solving DSA questions would probably deliver less value than learning to write well-tested, maintainable software.
+
+## 3\. Incubyte's actual interview process
+
+I found a recent article published by Incubyte itself explaining its campus and off-campus fresher recruitment process. This is considerably more useful than generic interview experiences.
+
+1. **Pre-placement talk**
+   
+   Company introduction, expectations and selection process.
+   
+   December 10, 2026 · 5:30 PM IST
+2. **Take-home assessment**
+   
+   Build a small working application using TDD. Their published process gives candidates three days.
+3. **Technical interview**
+   
+   Resume questions, technical fundamentals and implementing a new feature in your submitted assessment live.
+4. **Craft interview**
+   
+   Software design, code quality, refactoring and collaborative programming.
+5. **Tech lead interview**
+   
+   Technical decisions, engineering mindset, reasoning and ownership.
+6. **HR interview**
+   
+   Communication, adaptability, values and cultural alignment.
+7. **Selection and onboarding**
+
+According to their published fresher hiring process\:
+
+- Every selection round is eliminatory.
+- The four interviews are approximately one hour each.
+- They do not conduct a DSA-heavy coding assessment.
+- AI tools are permitted in their published assessment process, but candidates must understand their generated code.
+- Small commits, meaningful tests and readable documentation matter more than excessive features.
+- Live coding involves collaborative problem-solving with the interviewer. citeturn789868view0
+
+**Must read before today's meeting\:** urlIncubyte — What the Interview Process Is Really Likehttps://incubyte.co/wait-were-actually-building-something/
+
+Today's session will confirm whether your particular recruitment batch follows exactly this process.
+
+## 4\. What you need to learn — priority-wise
+
+### Priority 1: Test-Driven Development (TDD)
+
+(Highest priority)
+
+TDD is not simply writing tests after developing an application. It is a development methodology where tests guide your implementation.
+
+```svg
+<svg viewBox="0 0 320 225" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tddarrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#8993a3" /></marker></defs><path d="M196 42 Q277 48 256 115" fill="none" stroke="#8993a3" stroke-width="1.8" marker-end="url(#tddarrow)" /><path d="M212 167 Q160 207 108 167" fill="none" stroke="#8993a3" stroke-width="1.8" marker-end="url(#tddarrow)" /><path d="M64 115 Q43 48 124 42" fill="none" stroke="#8993a3" stroke-width="1.8" marker-end="url(#tddarrow)" /><circle cx="160" cy="42" r="38" fill="#dc4444" fill-opacity=".13" stroke="#dc4444" /><circle cx="248" cy="145" r="38" fill="#24965a" fill-opacity=".13" stroke="#24965a" /><circle cx="72" cy="145" r="38" fill="#3979c5" fill-opacity=".13" stroke="#3979c5" /><g font-size="12" font-weight="bold" text-anchor="middle"><text x="160" y="39" fill="#dc4444">RED</text><text x="248" y="142" fill="#24965a">GREEN</text><text x="72" y="142" fill="#3979c5">REFACTOR</text></g><g font-size="9.5" fill="currentColor" text-anchor="middle"><text x="160" y="54">Failing test</text><text x="248" y="157">Pass the test</text><text x="72" y="157">Improve code</text><text x="160" y="106" font-size="17" font-weight="bold">TDD</text><text x="160" y="122">Repeat the cycle</text><text x="160" y="219">One behaviour at a time</text></g></svg>
+```
+
+**Topics to master\:**
+
+- Red-Green-Refactor cycle
+- Unit testing vs. integration testing vs. end-to-end testing
+- Arrange-Act-Assert pattern
+- Assertions and exception testing
+- Mocking, stubbing and dependency injection
+- Test fixtures and parameterized tests
+- Regression testing and code coverage
+- Testing edge cases
+- Incremental Git commits
+
+**Recommended resources\:**
+
+image_group{"query":["Deividas Strole Test Driven Development in Java Complete Beginner Tutorial YouTube"],"aspect_ratio":"16:9","layout":"carousel","num_per_query":1}
+
+**urlTest-Driven Development in Java — Beginner Tutorialhttps://www.youtube.com/watch?v=ZEpIYARW6Us**
+
+Hands-on Red-Green-Refactor with JUnit
+
+Start with this.
+
+---
+
+image_group{"query":["Amigoscode Software Testing Tutorial Learn Unit Testing Integration Testing YouTube Geq60OVyBPg"],"aspect_ratio":"16:9","layout":"carousel","num_per_query":1}
+
+**urlSoftware Testing Tutorial — Amigoscodehttps://www.youtube.com/watch?v=Geq60OVyBPg**
+
+JUnit, Mockito, unit and integration testing
+
+Watch and implement the examples.
+
+---
+
+**urlIncubyte's Practical Approach to TDDhttps://blog.incubyte.co/blog/a-practical-approach-to-test-driven-development-beyond-red-green-refactor/**
+
+Company-specific engineering practices
+
+Especially important because Incubyte also emphasizes integration and micro-commits between development steps. citeturn365531view1
+
+### Priority 2: Clean code, SOLID and refactoring
+
+You need to demonstrate that another developer can understand, maintain and extend your code without unnecessary effort.
+
+| Concept | What you must understand |
+|--------|--------|
+| SRP | One responsibility and reason to change |
+| OCP | Extend behaviour without unnecessarily modifying existing code |
+| LSP | Subtypes should preserve expected behaviour |
+| ISP | Avoid forcing classes to depend on unused methods |
+| DIP | Depend on abstractions instead of concrete implementations |
+| DRY | Avoid unnecessary duplication of knowledge |
+| KISS | Keep solutions simple |
+| YAGNI | Avoid building unnecessary functionality |
+| Refactoring | Improve internal structure without changing behaviour |
+| Code smells | Long methods, duplication, large classes, excessive coupling |
+| Cohesion | Keep related responsibilities together |
+| Coupling | Minimize unnecessary dependencies |
+
+**Resources\:**
+
+urlRefactoring Guru — Clean Code and Refactoringhttps://refactoring.guru/refactoring — excellent visual explanations.
+
+urlRefactoring Guru — Code Smellshttps://refactoring.guru/refactoring/smells — learn to identify poor code.
+
+urlYouTube — SOLID Principles in Javahttps://www.youtube.com/results?search_query=SOLID+principles+Java+examples+Java+Brains
+
+**Practical work\:** Take an existing controller from Urban Trendz. Identify unnecessary responsibilities, duplicated validation, complex conditions and tightly coupled dependencies. Add tests before refactoring it.
+
+You should be able to explain why the new implementation is better, rather than just claiming it follows SOLID.
+
+### Priority 3: Core Java and OOP
+
+Since Java is explicitly mentioned in the JD, strengthen your fundamentals. You do not need to become an advanced Spring Boot developer immediately.
+
+image_group{"query":["Telusko Java For Programmers in 2 hours A0pu92-pYhE YouTube"],"aspect_ratio":"16:9","layout":"carousel","num_per_query":1}
+
+**urlJava for Programmers in 2 Hours — Teluskohttps://www.youtube.com/watch?v=A0pu92-pYhE**
+
+Best starting point given your existing programming experience.
+
+**Java preparation checklist**
+
+/
+
+**Language strategy\:** Learn Java because the JD mentions it. However, if Incubyte permits any programming language for the assessment, Python with pytest or TypeScript with Jest/Vitest may be your strongest choice. Don't sacrifice implementation quality by unnecessarily choosing an unfamiliar language.
+
+urlpytest official tutorialhttps://docs.pytest.org/en/stable/getting-started.html is a useful alternative given your Python experience.
+
+### Priority 4: Agile and Extreme Programming (XP)
+
+This is particularly relevant to Incubyte's working culture.
+
+| Topic | Importance |
+|--------|--------|
+| Extreme Programming | Very high |
+| Pair programming | Very high |
+| Continuous integration | High |
+| Small and frequent releases | High |
+| Collective code ownership | High |
+| Continuous delivery vs. deployment | High |
+| Agile vs. Waterfall | Medium |
+| Scrum and Kanban | Medium |
+| User stories and acceptance criteria | Medium |
+| Sprint planning and retrospectives | Medium |
+
+**Resources\:** urlExtreme Programming — Agile Alliancehttps://agilealliance.org/glossary/xp/ and urlContinuous Integration — Martin Fowlerhttps://martinfowler.com/articles/continuousIntegration.html\.
+
+Understand XP practically. For example, why two developers work together on the same implementation, why frequent integration reduces risks, and why automated tests make frequent releases safer.
+
+### Priority 5: AI-assisted software craftsmanship
+
+The new JD explicitly mentions AI-assisted development within TDD. This could be an excellent opportunity for you because you already work with AI coding agents.
+
+However, saying that you use Codex to generate entire applications will not differentiate you positively unless you demonstrate control over the output.
+
+Understand requirements and acceptance criteria
+
+Define test cases and write failing tests
+
+AI implements a small, scoped change
+
+Review diff, run tests and verify security
+
+Refactor and run regression tests
+
+Commit verified code
+
+Practice using AI as a reviewer, testing assistant and collaborative developer instead of blindly accepting its implementation.
+
+---
+
+## 5\. Practical assignments you must complete
+
+Watching tutorials alone will not prepare you for Incubyte. These exercises are more valuable than completing another lengthy course.
+
+### Assignment 1 — String Calculator Kata
+
+Beginner · 1–2 hours
+
+Mandatory
+
+Incubyte has publicly shared this exact exercise as a historical recruitment assessment.
+
+urlOfficial Incubyte TDD Assessmenthttps://blog.incubyte.co/blog/tdd-assessment/
+
+---
+
+### Assignment 2 — Bowling Game Kata
+
+Intermediate · 2 hours
+
+Practice incremental requirements, meaningful tests, state management and edge cases.
+
+urlBowling Game Katahttps://kata-log.rocks/bowling-game-kata
+
+---
+
+### Assignment 3 — Gilded Rose Refactoring Kata
+
+Intermediate · 2–3 hours
+
+Work with messy legacy code. Write characterization tests, refactor safely and implement additional requirements.
+
+urlGitHub — Gilded Rose Refactoring Katahttps://github.com/emilybache/GildedRose-Refactoring-Kata
+
+---
+
+### Assignment 4 — Shopping Cart and Discount Engine
+
+Intermediate · 3–4 hours
+
+Build a small business logic application supporting products, quantities, discounts, coupon validation, tax and stock limits using TDD.
+
+Focus on SOLID principles and testable design.
+
+---
+
+### Assignment 5 — Inventory Management API
+
+Advanced · 1–2 days
+
+Build a production-style REST API with authentication, role-based authorization, stock management, validation, database transactions, tests and CI.
+
+This will serve as your mock take-home assessment.
+
+Incubyte also recommends practicing coding katas to improve development discipline, including FizzBuzz, Bowling Game and String Calculator. citeturn365531view2
+
+### Your first assignment: String Calculator
+
+Start with this today.
+
+| Input | Expected result |
+|--------|--------|
+| `""` | 0 |
+| `"1"` | 1 |
+| `"1,5"` | 6 |
+| `"1,2,3,4"` | 10 |
+| `"1\n2,3"` | 6 |
+| `"//;\n1;2"` | 3 |
+| `"1,-2,3,-5"` | Exception identifying negative numbers |
+
+These cover the main requirements in Incubyte's public assessment. citeturn789868view1
+
+Do not implement everything together. Add one test, observe its failure, implement the smallest necessary solution, pass the test, refactor and repeat.
+
+Your Git history should demonstrate this evolution.
+
+Example Git commit history
+
+- Initialize Maven project and testing framework
+- Handle empty calculator input with test
+- Support single number with test
+- Support comma-separated numbers
+- Handle newline delimiters
+- Support custom delimiters
+- Reject negative numbers with clear errors
+- Refactor delimiter parsing
+- Document setup and test execution
+
+Add a GitHub Actions workflow that automatically runs your tests on every push.
+
+urlGitHub Actions — Building and Testing Java with Mavenhttps://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-maven
+
+Don't fabricate a TDD commit history after completing the solution. Follow the methodology genuinely.
+
+---
+
+## 6\. How to prepare your resume projects
+
+Expect interviewers to question almost anything mentioned on your resume.
+
+Based on the projects you previously shared, I would prepare these particularly well\:
+
+| Project | Interview focus |
+|--------|--------|
+| Apteez | Architecture, implementation, ownership and technical decisions |
+| AI Study Companion | AI integration, reliability and evaluation |
+| RiskView | Business logic, architecture and correctness |
+| Urban Trendz | Freelancing, authentication, RBAC, payment security, database design |
+| Campus Matrix | Algorithmic decisions, collaboration and hackathon experience |
+| GramVikas | API integration, mobile development and team collaboration |
+
+For every project, prepare answers about the architecture, database schema, authentication, your individual contributions, difficult bugs, trade-offs, testing, scalability and improvements you would make now.
+
+**Urban Trendz is especially valuable** because it provides a real client-facing example of software ownership.
+
+Be prepared to explain questions like\:
+
+- Why did you choose MongoDB instead of PostgreSQL?
+- How does your Firebase authentication integrate with your backend JWT?
+- How do you prevent unauthorized admin access?
+- What happens when a payment succeeds but order creation fails?
+- How would you prevent duplicate orders?
+- How would you test the checkout process?
+- How would you refactor your application if requirements changed?
+
+Do not claim you originally followed TDD in a project if you didn't. Instead, demonstrate that you understand its value and have started applying it.
+
+---
+
+## 7\. Most expected interview questions
+
+These are my preparation predictions based on the JD and Incubyte's published process, not confirmed questions.
+
+| Question | Priority |
+|--------|--------|
+| What is TDD? Explain with an example. | Very high |
+| What are the benefits and limitations of TDD? | Very high |
+| Unit testing vs. integration testing? | Very high |
+| What are mocks and stubs? | Very high |
+| How do you know your tests are good? | Very high |
+| What are SOLID principles? | Very high |
+| What is refactoring? | Very high |
+| How do you safely modify legacy code? | Very high |
+| How would you test a REST API? | High |
+| How do you verify AI-generated code? | High |
+| Composition vs. inheritance? | High |
+| Explain your project's architecture. | High |
+| What is dependency injection? | High |
+| What is Extreme Programming? | High |
+| What is pair programming? | High |
+| What is CI/CD? | High |
+| What are ACID properties? | High |
+| Explain REST API idempotency. | High |
+| What would you do during a production failure? | High |
+| Why Incubyte? | Very high |
+
+### Live coding preparation
+
+During the coding interview, don't silently start typing the entire solution.
+
+A good approach would be\:
+
+> Before implementing this feature, I would like to clarify the expected behaviour and edge cases. I'll start with a failing test for the simplest scenario, implement the minimum required logic, and then refactor once the tests pass.
+
+Then actually demonstrate that approach. Listen to the interviewer, discuss alternative implementations and accept valid feedback without becoming defensive.
+
+---
+
+## 8\. Seven-day intensive preparation plan
+
+Assuming you can allocate approximately 5–6 hours per day\:
+
+| Day | Learn | Practical work |
+|--------|--------|--------|
+| Day 1 | TDD fundamentals, JUnit | String Calculator Kata |
+| Day 2 | Java, OOP, collections | Bowling Game Kata |
+| Day 3 | SOLID, clean code, refactoring | Gilded Rose Kata |
+| Day 4 | Mockito, API testing, dependency injection | Shopping Cart Engine |
+| Day 5 | REST, SQL, authentication, CI/CD | Inventory API development |
+| Day 6 | XP, Agile, AI-assisted development | Complete tests, CI and documentation |
+| Day 7 | Resume, behavioural and technical revision | Full mock interview and live feature implementation |
+
+Spend roughly 65% of your time implementing, 25% learning and 10% revising. Adjust this schedule once you know the actual assessment dates.
+
+## 9\. What you should do before today's pre-placement talk
+
+You have approximately six hours before the 5:30 PM session.
+
+11:30–12:00
+
+**Research Incubyte**
+
+Read their hiring process and company values.
+
+---
+
+12:00–1:00
+
+**Learn TDD fundamentals**
+
+Watch the recommended beginner tutorial.
+
+---
+
+1:00–2:00
+
+**Lunch and break**
+
+---
+
+2:00–3:30
+
+**Implement String Calculator**
+
+Complete incremental test-first development.
+
+---
+
+3:30–4:15
+
+**SOLID principles and XP**
+
+Understand the fundamentals with examples.
+
+---
+
+4:15–5:00
+
+**Resume and self-introduction**
+
+Prepare your projects, strengths and questions.
+
+---
+
+5:00–5:30
+
+**Meeting preparation**
+
+Check internet, microphone, camera and meeting access.
+
+---
+
+5:30 PM
+
+**Incubyte Pre-Placement Talk**
+
+## 10\. Questions to ask during today's session
+
+Don't ask everything unless they leave these topics unanswered.
+
+**Session checklist**
+
+/7 answered
+
+[Copy unanswered questions]
+
+The strongest question to ask, assuming they haven't already addressed it, is\:
+
+> Since Incubyte emphasizes software craftsmanship and AI-assisted test-driven development, what distinguishes an exceptional assessment submission from one that is simply functionally correct?
+
+That shows you have understood their engineering philosophy.
+
+## 11\. Prepare your self-introduction
+
+:::writing{variant="standard" id="72148"}
+Hi, I'm [redacted name], currently pursuing my B.Tech in Computer Science and Engineering at RGUKT Srikakulam.
+
+My primary interests are full-stack development, problem-solving and building practical software solutions. I have worked with React, Node.js, Python and databases, and have also gained real-world development experience through freelancing.
+
+I've participated in five hackathons, won one of them, and achieved first place in a campus startup competition. I'm also a LeetCode Knight with over 1,200 problems solved.
+
+What interests me about Incubyte is its emphasis on how software is built, particularly clean code, test-driven development and collaborative engineering. I'm looking forward to strengthening these practices while contributing my existing development and problem-solving skills.
+:::
+
+## 12\. Your final preparation priorities
+
+Relative preparation importance for your current profile.
+
+Don't spend your limited time mastering Ruby on Rails, advanced Kubernetes, difficult competitive programming problems or another massive full-stack project unless today's session identifies those as requirements.
+
+**Your goal is to transform your existing developer skills into demonstrable software craftsmanship.** You already know how to build applications. Now you need to prove that you can build reliable, testable and maintainable applications while working collaboratively.
+
+I've saved your Incubyte preparation priorities for our upcoming conversations.
+
+After today's talk, share the actual rounds, deadlines, assessment instructions and anything they emphasize. We can then tailor your preparation round-by-round, including practical assessments, technical mock interviews, live coding exercises and resume-based questioning.
+
+The current roadmap is based on your previously shared skills, the attached JD and Incubyte's public recruitment information. Your exact batch-specific selection process remains to be confirmed today.
+
+User / prompt
+today in this meet they shared some of the information , i attached the images.
+
+read those clearly. and as you know there are 6 rounds, first one pre placement talk was done, and next was the assessment, they will share and i want to understand and think and work and develop application like them and that would seems to be impressive to the hiring members about this project.
+
+remember right now you how i followed to do an application simply a regular traditional approach, but now i dont want to like that i want to understand everything i want make it properly without any bugs and want to start to do the application cleverly. even if it takes time no problem, i will follow the way they might want me to approach.
+
+see somehow or some short of sure must need to crack this, and iam hoping on you to drive me that way and make it crack.
+
+you are judge, and judge me properly where to start how do i think, ask a query (not frequently) but necessary how do you think for this query like testing my ability and following your recommendations. you it was like some sort of training.
+
+iam new to this kind of building. so iam giving a fully control to you.
+
+before going project what should i need to learn and all. see iam comfortable with java and oops concepts ( but dont have practical hands on it for any building). 
+
+so connect this chat to dots ( i named as zuki) i thought it feels better.
+
+[User attached 3 images; image contents were not included]
+
+Assistant
+# Incubyte — Personal Software Craftsmanship Training
+
+[redacted name], I've carefully reviewed all three slides. They give us a much clearer picture of what Incubyte expects from candidates, and I'm changing our preparation strategy accordingly.
+
+From now on, I want our preparation to be more like **a senior software engineer mentoring and evaluating a junior engineer**, rather than an AI providing tutorials, interview answers and ready-made code.
+
+I will challenge your decisions, identify gaps in your reasoning, review your implementations, introduce changing requirements and assess whether you genuinely understand your code.
+
+Getting an offer cannot be guaranteed. But we can systematically eliminate the weaknesses that would otherwise get you rejected.
+
+## 1\. Confirmed selection process
+
+Including today's pre-placement talk, your recruitment journey has six stages.
+
+1. **Pre-placement talk**
+   
+   (Completed)
+   
+   Understand the company and its expectations.
+2. **Take-home assessment**
+   
+   (Next)
+   
+   Clean, tested code, written your way.
+   
+   Deadline: December 13, 2026 — 10 PM IST
+3. **Screening interview**
+   
+   A conversation about you and how you think.
+4. **Technical interview**
+   
+   Fundamentals and problem-solving.
+5. **Craft interview**
+   
+   TDD, software design and live refactoring.
+6. **Culture-fit interview**
+   
+   Applying their six guiding principles in practice.
+
+One important detail: Incubyte states that approximately **1% of people who complete the assessment get selected**\.
+
+Their presentation also explicitly says that craftsmanship and thoughtfulness matter more than syntax.
+
+That means submitting a visually impressive, feature-rich application alone is not enough.
+
+## 2\. What I understood from their presentation
+
+| They want | What it means for you |
+|--------|--------|
+| Write tests for your own code | Demonstrate correctness, not just working output. |
+| Build with AI and explain every line | Never blindly accept generated code. |
+| Know why you made each choice | Justify architecture, database, libraries and design decisions. |
+| Learn XP and software craftsmanship | Understand professional development practices. |
+| Don't stress about specific languages | Use a language in which you can deliver and explain quality software. |
+| Don't memorize answers | Develop genuine engineering understanding. |
+| Admit when you don't know | Be honest, investigate and learn. |
+| Try Bee on a college project | Explore their recommended tool before the assessment. |
+
+This also changes my previous recommendation: **you do not need to prioritize Java simply because it appeared in the JD.** Their presentation explicitly reduces the importance of any specific language or framework.
+
+## 3\. How I will train you from now on
+
+I will evaluate you in five different capacities throughout this preparation.
+
+**Mentor**
+
+Teach unfamiliar engineering concepts with practical examples.
+
+---
+
+**Technical judge**
+
+Evaluate your reasoning, decisions and problem-solving ability without automatically agreeing with you.
+
+---
+
+**Senior code reviewer**
+
+Identify bugs, security vulnerabilities, unnecessary complexity, poor naming and missing tests.
+
+---
+
+**Pair programmer**
+
+Work through difficult implementations with you instead of generating everything independently.
+
+---
+
+**Mock interviewer**
+
+Challenge your architectural decisions, introduce unexpected requirements and test your understanding.
+
+I will follow these training rules\:
+
+- I won't immediately give you the solution to every problem.
+- I will ask questions only when they meaningfully test your understanding.
+- If your reasoning is incorrect, I will explain why.
+- We won't introduce design patterns or technologies without a genuine need.
+- We won't move past critical concepts without practical understanding.
+- We will distinguish between what you know, what you assume and what you have verified.
+- You must be able to explain every significant line of code you submit.
+
+We will also respect the actual assessment's rules about AI assistance and disclosure.
+
+---
+
+## 4\. Change your software development mindset
+
+From our previous interactions, your development workflow often focuses on defining an application, generating a substantial implementation using Codex, and then improving functionality and UI.
+
+That approach can produce impressive results quickly. But it doesn't necessarily demonstrate correctness, maintainability or engineering judgment.
+
+Here is how we will change it.
+
+Previous approach
+
+Our new approach
+
+The major difference is that **we establish what correctness means before implementing the solution.**
+
+Also, no engineering methodology guarantees completely bug-free software. Our objective is to minimize defects, verify important behavior and make future changes safe.
+
+## 5\. Incubyte's own development methodology
+
+I researched their engineering articles, and they have an interesting variation of traditional TDD.
+
+Instead of stopping at Red-Green-Refactor, an Incubyte engineering article describes adding integration checkpoints. citeturn929188view1
+
+Development cycle described in Incubyte's engineering blog.
+
+We will practice this workflow genuinely, with small and meaningful Git commits.
+
+**Required reading\:** urlIncubyte — Beyond Red, Green, Refactorhttps://blog.incubyte.co/blog/a-practical-approach-to-test-driven-development-beyond-red-green-refactor/
+
+---
+
+## 6\. What is Bee? Why did they mention it?
+
+This is one of the most important recommendations in their slides.
+
+Bee is Incubyte's open-source AI development workflow tool, designed around **Spec-Driven Development (SDD)**\.
+
+It guides developers through requirements, architecture, implementation, testing, verification and review, adapting the process to the complexity of the task. citeturn667940view0
+
+### Resources you should explore
+
+**urlBee — Live Demo by Incubyte's Sapan Parikhhttps://www.youtube.com/watch?v=0siQpLQ8RmU**
+
+Understand how their engineers use specification-driven AI development.
+
+---
+
+**urlOfficial Bee GitHub Repositoryhttps://github.com/incubyte/ai-plugins**
+
+Explore their workflows, agents and engineering practices.
+
+Since you primarily use Codex rather than Claude Code, we can apply Bee's engineering methodology through Codex. The repository contains a `.codex` directory, but I have not verified full Bee compatibility with your particular Codex environment.
+
+Don't purchase another subscription just for this without checking compatibility first.
+
+---
+
+## 7\. What you need to learn before building the assessment
+
+Forget the massive seven-day syllabus for now. We have a deadline on December 13.
+
+These are your immediate priorities, in order.
+
+**Software craftsmanship curriculum**
+
+/ completed
+
+We will not learn these as isolated textbook subjects. We will learn them while developing small applications.
+
+## 8\. Which programming language should you use?
+
+You are comfortable with Java and OOP concepts but haven't built practical Java applications.
+
+Given your existing skills and the limited time, here is my recommendation.
+
+| Stack | Your experience | Recommendation |
+|--------|--------|--------|
+| Python + pytest | Strong Python skills | Excellent for learning TDD quickly |
+| TypeScript + Vitest | Full-stack development experience | Excellent for a web application |
+| Java + JUnit | Theory, limited application experience | Useful for learning, potentially risky under deadline |
+| Ruby on Rails | Limited experience | Avoid for now |
+
+**For the assessment, use your strongest suitable stack, subject to the actual instructions.**
+
+For our initial training exercises, I would use Python because it allows us to focus on engineering principles without unnecessary framework or language overhead.
+
+Once you understand the principles, applying them to Java or TypeScript will be much easier.
+
+---
+
+## 9\. Our plan until the assessment deadline
+
+THU
+
+# 10 Dec
+
+**Foundation training — tonight**
+
+Requirements analysis, acceptance criteria, basic testing, first TDD exercise and Bee demonstration.
+
+Goal: Understand the methodology before building.
+
+FRI
+
+# 11 Dec
+
+**Assessment analysis and development**
+
+Read every requirement, identify uncertainties, choose the stack, establish the test framework and begin incremental implementation.
+
+Goal: Build verified core functionality.
+
+SAT
+
+# 12 Dec
+
+**Complete and strengthen**
+
+Remaining functionality, integration tests, edge cases, security where relevant, refactoring and UI improvements.
+
+Goal: Complete all mandatory requirements.
+
+SUN
+
+# 13 Dec
+
+**Final review and interview readiness**
+
+Fresh installation test, README, test results, Git history review and a mock technical walkthrough.
+
+Target submission: 7 PM IST
+
+Official deadline: 10 PM IST
+
+This schedule is provisional because the assessment instructions haven't been shared yet. If they arrive tonight, we will adjust immediately. I have deliberately reserved a three-hour submission buffer.
+
+---
+
+## 10\. How I will judge your assessment
+
+This is our internal evaluation rubric, not Incubyte's official scoring system.
+
+---
+
+**Internal target**
+
+# 90+/100
+
+I will also treat serious functional failures, inability to explain code, fake tests or misleading Git history as major blockers, regardless of the numerical score.
+
+A beautiful interface cannot compensate for broken business logic.
+
+## 11\. Preparing for their six guiding principles
+
+They explicitly stated that they hire based on these values. We will demonstrate them through your work, not memorize definitions.
+
+| Guiding principle | How we will demonstrate it |
+|--------|--------|
+| Quality with Pragmatism | Meaningful tests and simple solutions without overengineering |
+| Extreme Ownership | Own requirements, development, testing, delivery and bug fixes |
+| Proactive Collaboration | Communicate uncertainty and discuss alternatives |
+| Active Pursuit of Mastery | Learn unfamiliar concepts and apply them |
+| Give, Invite and Act on Feedback | Accept code reviews and improve implementations |
+| Create Ecstatic Customers | Prioritize user needs, reliability and usability |
+
+Your freelancing and hackathon experiences will also provide useful real examples during the culture-fit interview.
+
+---
+
+## 12\. Connecting this preparation with Zuki
+
+I checked OpenAI's official documentation. Dots can receive relevant memories and recent conversation context from ChatGPT when memory is enabled. However, I cannot directly transfer or merge this entire chat into Zuki's conversation using my available controls. citeturn667940search0
+
+I have recorded your updated Incubyte preparation requirements in memory.
+
+Open urlZuki in Dotshttps://chatgpt.com/dots and paste this instruction to establish the same training workflow there.
+
+:::writing{variant="standard" id="83192"}
+Zuki, become my dedicated Incubyte Software Craftsperson interview mentor, senior engineer, technical judge and pair programmer.
+
+My pre-placement talk was completed on December 10, 2026. The take-home assessment deadline is December 13 at 10 PM IST, followed by screening, technical, craft and culture-fit interviews.
+
+Use my existing ChatGPT context about Incubyte, my technical skills, projects and preparation strategy.
+
+Train me in requirements engineering, specification-driven development, test-driven development, clean code, SOLID, refactoring, Extreme Programming, incremental Git commits and disciplined AI-assisted development.
+
+Do not generate entire applications for me without ensuring I understand the decisions and implementation. Teach me incrementally, challenge my assumptions, review my code critically, and ask meaningful questions only when necessary.
+
+I want to demonstrate genuine software craftsmanship, not merely produce working software. Track my weaknesses, progress, practical exercises and interview readiness. Adapt the plan when I provide the actual assessment requirements.
+
+Prioritize Incubyte's six guiding principles and their Bee development methodology. Respect the assessment rules. Help me become capable of independently explaining, modifying, testing and defending my submission.
+:::
+
+---
+
+# Training begins now
+
+## Lesson 1 — Think before you code
+
+The first thing you need to learn isn't TDD syntax, SOLID or a testing framework.
+
+It is understanding the problem.
+
+Suppose I am your client, and I give you this requirement\:
+
+Practice assignment \#1
+
+# Library Management System
+
+I want a simple application where students can borrow and return books from our college library. Students should be able to see available books, and librarians should be able to manage them.
+
+---
+
+That is the entire initial requirement. No additional specifications have been provided.
+
+In your previous development approach, you might immediately choose React, Node.js, MongoDB, create a dashboard and start building authentication and CRUD APIs.
+
+**Don't do any of that yet.**
+
+Imagine you are an engineer at Incubyte, and I am your customer.
+
+Before selecting a technology stack, designing the database or writing any code, **what questions would you ask me to understand this application's requirements?**
+
+Think about the problem independently. Don't search Google or ask Codex to generate the answer. There is no fixed number of questions and no need to use advanced terminology.
+
+Reply naturally with how you would approach this requirement.
+
+I will evaluate your answer, identify what you missed, and teach you how a software craftsperson approaches the same problem. That will be our first practical training session.
