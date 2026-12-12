@@ -7,15 +7,18 @@ export function cancelBooking(
 ): { id: number; status: "cancelled" } {
   db.exec("BEGIN IMMEDIATE");
   try {
-    // compare both users are same
     const booking = db
       .prepare(
-        "SELECT user_id, event_id, quantity, status FROM bookings WHERE  id = ? AND user_id =?",
+        "SELECT user_id, event_id, quantity, status FROM bookings WHERE id = ?",
       )
-      .get(bookingId, userId) as
+      .get(bookingId) as
       | { user_id: number; event_id: number; quantity: number; status: string }
       | undefined;
     if (!booking) {
+      throw new Error("Booking not found");
+    }
+
+    if (booking.user_id !== userId) {
       throw new Error(
         "Booking not found or user does not have permission to cancel this booking",
       );

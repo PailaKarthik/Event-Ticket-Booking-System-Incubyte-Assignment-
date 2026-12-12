@@ -6,6 +6,8 @@ import { loginUser } from "./auth/loginUser.ts";
 import { registerUser } from "./auth/registerUser.ts";
 import { requireAdmin, requireAuth } from "./auth/requireAuth.ts";
 import { bookTickets } from "./bookings/bookTickets.ts";
+import { cancelBooking } from "./bookings/cancelBooking.ts";
+import { listBookings } from "./bookings/listBookings.ts";
 import { createEvent, readEventInput } from "./events/createEvent.ts";
 import { findEvents, readEventFilters } from "./events/findEvents.ts";
 
@@ -120,6 +122,41 @@ export function createApp(db: DatabaseSync) {
             return;
           case "Event has already started":
           case "Not enough seats available":
+            response.status(409).json({ error: error.message });
+            return;
+        }
+      }
+      throw error;
+    }
+  });
+
+  app.get("/api/bookings/me", requireAuth(db), function (_request, response) {
+    const { userId } = response.locals.auth;
+    response.set("Cache-Control", "no-store").json(listBookings(db, userId));
+  });
+
+  app.post("/api/bookings/:id/cancel", requireAuth(db), function (request, response) {
+    const id = request.params.id;
+    const bookingId = Number(id);
+    if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(bookingId)) {
+      response.status(400).json({ error: "Booking ID must be a positive integer" });
+      return;
+    }
+
+    const { userId } = response.locals.auth;
+    try {
+      response.json(cancelBooking(db, userId, bookingId));
+    } catch (error) {
+      if (error instanceof Error) {
+        switch (error.message) {
+          case "Booking not found":
+            response.status(404).json({ error: error.message });
+            return;
+          case "Booking not found or user does not have permission to cancel this booking":
+            response.status(403).json({ error: "You cannot cancel this booking" });
+            return;
+          case "Booking is already cancelled":
+          case "Event has already started, cannot cancel booking":
             response.status(409).json({ error: error.message });
             return;
         }
