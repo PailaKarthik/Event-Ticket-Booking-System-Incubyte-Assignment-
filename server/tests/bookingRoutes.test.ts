@@ -106,3 +106,91 @@ test("only one of two users can book three of the five remaining seats", async f
     ]);
   });
 });
+
+function getMyBookings(url: string, token?: string) {
+  return fetch(new URL("/api/bookings/me", url), {
+    headers: token ? { Authorization: "Bearer " + token } : {},
+  });
+}
+
+function postCancellation(url: string, bookingId: number, token?: string) {
+  return fetch(new URL("/api/bookings/" + bookingId + "/cancel", url), {
+    method: "POST",
+    headers: token ? { Authorization: "Bearer " + token } : {},
+  });
+}
+
+async function createConfirmedBooking(url: string, token: string, tickets: number) {
+  const response = await postBooking(url, 1, { tickets }, token);
+  expect(response.status).toBe(201);
+  return (await response.json()) as { id: number };
+}
+
+test("My Bookings requires login", async function () {
+  await withBookingServer(async function (url) {
+    const response = await getMyBookings(url);
+    expect(response.status).toBe(401);
+  });
+});
+
+test("My Bookings lists only the caller's bookings and their event details", async function () {
+  await withBookingServer(async function (url, db) {
+    db.exec("UPDATE events SET name = 'Studio Live' WHERE id = 1");
+    const firstToken = issueAuthToken(db, 1);
+    const secondToken = issueAuthToken(db, 2);
+    const firstBooking = await createConfirmedBooking(url, firstToken, 2);
+    const secondBooking = await createConfirmedBooking(url, secondToken, 1);
+
+    const first = await getMyBookings(url, firstToken);
+    const second = await getMyBookings(url, secondToken);
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(200);
+    expect(await first.json()).toMatchObject([
+      { id: firstBooking.id, eventId: 1, eventName: "Studio Live", quantity: 2, totalPriceCents: 3000, status: "confirmed" },
+    ]);
+    expect(await second.json()).toMatchObject([
+      { id: secondBooking.id, eventId: 1, eventName: "Studio Live", quantity: 1, totalPriceCents: 1500, status: "confirmed" },
+    ]);
+  });
+});
+
+test("cancellation requires login and leaves the booking unchanged", async function () {
+  await withBookingServer(async function (url, db) {
+    const booking = await createConfirmedBooking(url, issueAuthToken(db, 1), 2);
+    const response = await postCancellation(url, booking.id);
+    expect(response.status).toBe(401);
+    expect(seatsRemaining(db, 1)).toBe(3);
+    expect(db.prepare("SELECT status FROM bookings WHERE id = ?").get(booking.id)?.status).toBe("confirmed");
+  });
+});
+
+test("another user cannot cancel the owner's booking", async function () {
+  await withBookingServer(async function (url, db) {
+    const booking = await createConfirmedBooking(url, issueAuthToken(db, 1), 2);
+    const response = await postCancellation(url, booking.id, issueAuthToken(db, 2));
+    expect(response.status).toBe(403);
+    expect(seatsRemaining(db, 1)).toBe(3);
+    expect(db.prepare("SELECT status FROM bookings WHERE id = ?").get(booking.id)?.status).toBe("confirmed");
+  });
+});
+
+test("cancelling as the owner restores seats once and keeps the booking in history", async function () {
+  await withBookingServer(async function (url, db) {
+    const token = issueAuthToken(db, 1);
+    const booking = await createConfirmedBooking(url, token, 2);
+    expect(seatsRemaining(db, 1)).toBe(3);
+
+    const cancelled = await postCancellation(url, booking.id, token);
+    expect(cancelled.status).toBe(200);
+    expect(await cancelled.json()).toMatchObject({ id: booking.id, status: "cancelled" });
+    expect(seatsRemaining(db, 1)).toBe(5);
+
+    const repeated = await postCancellation(url, booking.id, token);
+    expect(repeated.status).toBe(409);
+    expect(seatsRemaining(db, 1)).toBe(5);
+
+    const history = await getMyBookings(url, token);
+    expect(history.status).toBe(200);
+    expect(await history.json()).toMatchObject([{ id: booking.id, status: "cancelled" }]);
+  });
+});

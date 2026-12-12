@@ -5,6 +5,7 @@ import { issueAuthToken } from "./auth/authTokens.ts";
 import { loginUser } from "./auth/loginUser.ts";
 import { registerUser } from "./auth/registerUser.ts";
 import { requireAdmin, requireAuth } from "./auth/requireAuth.ts";
+import { bookTickets } from "./bookings/bookTickets.ts";
 import { createEvent, readEventInput } from "./events/createEvent.ts";
 import { findEvents, readEventFilters } from "./events/findEvents.ts";
 
@@ -91,6 +92,40 @@ export function createApp(db: DatabaseSync) {
     }
 
     response.status(201).json(event);
+  });
+
+  app.post("/api/events/:id/book", requireAuth(db), function (request, response) {
+    const id = request.params.id;
+    const eventId = Number(id);
+    if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(eventId)) {
+      response.status(400).json({ error: "Event ID must be a positive integer" });
+      return;
+    }
+
+    const tickets: unknown = request.body?.tickets;
+    if (typeof tickets !== "number" || !Number.isSafeInteger(tickets) || tickets < 1) {
+      response.status(400).json({ error: "Quantity must be a positive integer" });
+      return;
+    }
+
+    const { userId } = response.locals.auth;
+    try {
+      const booking = bookTickets(db, userId, eventId, tickets);
+      response.status(201).json(booking);
+    } catch (error) {
+      if (error instanceof Error) {
+        switch (error.message) {
+          case "Event not found":
+            response.status(404).json({ error: error.message });
+            return;
+          case "Event has already started":
+          case "Not enough seats available":
+            response.status(409).json({ error: error.message });
+            return;
+        }
+      }
+      throw error;
+    }
   });
 
   app.use(function (error: unknown, _request: Request, response: Response, next: NextFunction) {
