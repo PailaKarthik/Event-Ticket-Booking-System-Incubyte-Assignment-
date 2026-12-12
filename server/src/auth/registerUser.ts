@@ -1,5 +1,5 @@
-import { randomBytes, scryptSync } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
+import { hashPassword } from "./passwords.ts";
 
 export function registerUser(
   db: DatabaseSync,
@@ -10,17 +10,11 @@ export function registerUser(
     throw new Error("Email and password are required");
   }
 
-  const salt = randomBytes(16).toString("hex");
-  const hash = scryptSync(input.password, salt, 64, {
-    N: 32768,
-    r: 8,
-    p: 3,
-    maxmem: 64 * 1024 * 1024,
-  }).toString("hex");
+  const passwordHash = hashPassword(input.password);
 
   const result = db
     .prepare("INSERT INTO users (email, password_hash, role) VALUES (?, ?, 'user') ON CONFLICT(email) DO NOTHING")
-    .run(email, salt + ":" + hash);
+    .run(email, passwordHash);
 
   if (result.changes === 0) {
     throw new Error("User with this email already exists");
