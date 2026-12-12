@@ -8,7 +8,8 @@ import { requireAdmin, requireAuth } from "./auth/requireAuth.ts";
 import { bookTickets } from "./bookings/bookTickets.ts";
 import { cancelBooking } from "./bookings/cancelBooking.ts";
 import { listBookings } from "./bookings/listBookings.ts";
-import { createEvent, readEventInput } from "./events/createEvent.ts";
+import { createEvent, readEventDetails, readEventInput } from "./events/createEvent.ts";
+import { addEventSeats, deleteEvent, updateEvent } from "./events/manageEvents.ts";
 import { findEvents, readEventFilters } from "./events/findEvents.ts";
 
 function readCredentials(body: unknown): { email: string; password: string } | null {
@@ -22,6 +23,11 @@ function readCredentials(body: unknown): { email: string; password: string } | n
     return null;
   }
   return { email, password };
+}
+
+function readEventId(value: string): number | null {
+  const id = Number(value);
+  return /^[1-9]\d*$/.test(value) && Number.isSafeInteger(id) ? id : null;
 }
 
 export function createApp(db: DatabaseSync) {
@@ -94,6 +100,59 @@ export function createApp(db: DatabaseSync) {
     }
 
     response.status(201).json(event);
+  });
+
+  app.put("/api/events/:id", requireAuth(db), requireAdmin, function (request, response) {
+    const id = readEventId(request.params.id);
+    const details = readEventDetails(request.body);
+    if (id === null || !details) {
+      response.status(400).json({ error: "Invalid event ID or details" });
+      return;
+    }
+
+    const result = updateEvent(db, id, details);
+    if (result.status === "missing") {
+      response.status(404).json({ error: "Event not found" });
+    } else if (result.status === "conflict") {
+      response.status(409).json({ error: "Event code already exists" });
+    } else {
+      response.json(result.event);
+    }
+  });
+
+  app.delete("/api/events/:id", requireAuth(db), requireAdmin, function (request, response) {
+    const id = readEventId(request.params.id);
+    if (id === null) {
+      response.status(400).json({ error: "Event ID must be a positive integer" });
+      return;
+    }
+
+    const result = deleteEvent(db, id);
+    if (result === "missing") {
+      response.status(404).json({ error: "Event not found" });
+    } else if (result === "conflict") {
+      response.status(409).json({ error: "Cannot delete an event with booking history" });
+    } else {
+      response.status(204).end();
+    }
+  });
+
+  app.post("/api/events/:id/add-seats", requireAuth(db), requireAdmin, function (request, response) {
+    const id = readEventId(request.params.id);
+    const seats: unknown = request.body?.seats;
+    if (id === null || typeof seats !== "number" || !Number.isSafeInteger(seats) || seats < 1) {
+      response.status(400).json({ error: "A valid event ID and a positive whole number of seats are required" });
+      return;
+    }
+
+    const result = addEventSeats(db, id, seats);
+    if (result.status === "missing") {
+      response.status(404).json({ error: "Event not found" });
+    } else if (result.status === "conflict") {
+      response.status(409).json({ error: "The resulting seat count is too large" });
+    } else {
+      response.json(result.event);
+    }
   });
 
   app.post("/api/events/:id/book", requireAuth(db), function (request, response) {
