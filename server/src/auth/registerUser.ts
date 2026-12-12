@@ -19,8 +19,12 @@ export function registerUser(
   }).toString("hex");
 
   const result = db
-    .prepare("INSERT INTO users (email, password_hash, role) VALUES (?, ?, 'user')")
+    .prepare("INSERT INTO users (email, password_hash, role) VALUES (?, ?, 'user') ON CONFLICT(email) DO NOTHING")
     .run(email, salt + ":" + hash);
+
+  if (result.changes === 0) {
+    throw new Error("User with this email already exists");
+  }
 
   return { id: Number(result.lastInsertRowid), email, role: "user" };
 }

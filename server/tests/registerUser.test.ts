@@ -30,3 +30,28 @@ test("registration saves a regular user with a password hash", function () {
     rmSync(directory, { recursive: true });
   }
 });
+
+test("registration rejects duplicate emails regardless of case", function () {
+  const directory = mkdtempSync(join(tmpdir(), "ticket-registration-"));
+  try {
+    const db = openDatabase(join(directory, "registration.sqlite"));
+    try {
+      const email = "buyer@example.com";
+      const password = "example-password-123";
+      const originalUser = registerUser(db, { email, password });
+
+      function registerAgain() {
+        registerUser(db, { email: email.toUpperCase(), password });
+      }
+
+      expect(registerAgain).toThrow("User with this email already exists");
+      expect(db.prepare("SELECT id, email FROM users").all()).toEqual([
+        { id: originalUser.id, email },
+      ]);
+    } finally {
+      db.close();
+    }
+  } finally {
+    rmSync(directory, { recursive: true });
+  }
+});
