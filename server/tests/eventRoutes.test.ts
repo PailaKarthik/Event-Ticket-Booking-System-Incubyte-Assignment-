@@ -144,3 +144,110 @@ test.each(searchCases)("event search filters by $filter", async function ({ quer
     expect(await response.json()).toMatchObject(expectedCodes.map((code) => ({ code })));
   });
 });
+
+async function createManagedEvent(url: string, admin: string, payload = event) {
+  const response = await postEvent(url, admin, payload);
+  expect(response.status).toBe(201);
+  return (await response.json()) as { id: number };
+}
+
+function requestEventChange(url: string, method: string, token?: string, payload?: object) {
+  const headers: Record<string, string> = {};
+  if (token) headers.Authorization = "Bearer " + token;
+  if (payload) headers["Content-Type"] = "application/json";
+  return fetch(url, { method, headers, body: payload ? JSON.stringify(payload) : undefined });
+}
+
+test.each([
+  { method: "PUT", suffix: "", payload: event },
+  { method: "DELETE", suffix: "", payload: undefined },
+  { method: "POST", suffix: "/add-seats", payload: { seats: 5 } },
+])("$method $suffix requires admin access", async function ({ method, suffix, payload }) {
+  await withEventServer(async function (url, db) {
+    const { id } = await createManagedEvent(url, issueAuthToken(db, 2));
+    const endpoint = url + "/" + id + suffix;
+    const unauthenticated = await requestEventChange(endpoint, method, undefined, payload);
+    const regularUser = await requestEventChange(endpoint, method, issueAuthToken(db, 1), payload);
+    expect(unauthenticated.status).toBe(401);
+    expect(regularUser.status).toBe(403);
+  });
+});
+
+test("an admin can edit event details without resetting available seats or the price already paid", async function () {
+  await withEventServer(async function (url, db) {
+    const admin = issueAuthToken(db, 2);
+    const { id } = await createManagedEvent(url, admin);
+    const booking = await requestEventChange(url + "/" + id + "/book", "POST", issueAuthToken(db, 1), { tickets: 2 });
+    expect(booking.status).toBe(201);
+
+    const { code, venue, category, startsAt } = event;
+    const updated = await requestEventChange(url + "/" + id, "PUT", admin, {
+      code, venue, category, startsAt, name: "Studio Live Encore", priceCents: 2000,
+    });
+    expect(updated.status).toBe(200);
+    expect(await updated.json()).toMatchObject({ id, name: "Studio Live Encore", priceCents: 2000, seats: 3 });
+    expect(db.prepare("SELECT name, seats_remaining FROM events WHERE id = ?").get(id)).toEqual({
+      name: "Studio Live Encore", seats_remaining: 3,
+    });
+    expect(db.prepare("SELECT total_price_cents FROM bookings WHERE event_id = ?").get(id)?.total_price_cents).toBe(3000);
+  });
+});
+
+test("editing an event rejects a code used by another event", async function () {
+  await withEventServer(async function (url, db) {
+    const admin = issueAuthToken(db, 2);
+    await createManagedEvent(url, admin);
+    const otherEvent = { ...event, code: "SHOW-002" };
+    const other = await createManagedEvent(url, admin, otherEvent);
+    const response = await requestEventChange(url + "/" + other.id, "PUT", admin, { ...otherEvent, code: " show-001 " });
+    expect(response.status).toBe(409);
+    expect(db.prepare("SELECT code FROM events WHERE id = ?").get(other.id)?.code).toBe("SHOW-002");
+  });
+});
+
+test("an admin can delete an event with no bookings", async function () {
+  await withEventServer(async function (url, db) {
+    const admin = issueAuthToken(db, 2);
+    const { id } = await createManagedEvent(url, admin);
+    const response = await requestEventChange(url + "/" + id, "DELETE", admin);
+    expect(response.status).toBe(204);
+    expect(eventCount(db)).toBe(0);
+  });
+});
+
+test("deleting an event cannot erase booking history", async function () {
+  await withEventServer(async function (url, db) {
+    const admin = issueAuthToken(db, 2);
+    const { id } = await createManagedEvent(url, admin);
+    const booking = await requestEventChange(url + "/" + id + "/book", "POST", issueAuthToken(db, 1), { tickets: 2 });
+    expect(booking.status).toBe(201);
+
+    const response = await requestEventChange(url + "/" + id, "DELETE", admin);
+    expect(response.status).toBe(409);
+    expect(eventCount(db)).toBe(1);
+    expect(db.prepare("SELECT quantity FROM bookings WHERE event_id = ?").get(id)?.quantity).toBe(2);
+  });
+});
+
+test("an admin can add seats to the existing inventory", async function () {
+  await withEventServer(async function (url, db) {
+    const admin = issueAuthToken(db, 2);
+    const { id } = await createManagedEvent(url, admin);
+    const response = await requestEventChange(url + "/" + id + "/add-seats", "POST", admin, { seats: 50 });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ id, seats: 55 });
+    expect(db.prepare("SELECT seats_remaining FROM events WHERE id = ?").get(id)?.seats_remaining).toBe(55);
+  });
+});
+
+test("adding seats rejects a non-positive or fractional quantity", async function () {
+  await withEventServer(async function (url, db) {
+    const admin = issueAuthToken(db, 2);
+    const { id } = await createManagedEvent(url, admin);
+    for (const seats of [0, -1, 1.5]) {
+      const response = await requestEventChange(url + "/" + id + "/add-seats", "POST", admin, { seats });
+      expect(response.status).toBe(400);
+    }
+    expect(db.prepare("SELECT seats_remaining FROM events WHERE id = ?").get(id)?.seats_remaining).toBe(5);
+  });
+});
