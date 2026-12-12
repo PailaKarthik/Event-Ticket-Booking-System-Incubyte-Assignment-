@@ -14,6 +14,16 @@ export function openDatabase(filename: string): DatabaseSync {
       );
     }
 
+    const eventColumns = db.prepare("PRAGMA table_info(events)").all();
+    if (eventColumns.length > 0 && !eventColumns.some((column) => column.name === "code")) {
+      db.exec(
+        "ALTER TABLE events ADD COLUMN code TEXT;" +
+        "ALTER TABLE events ADD COLUMN name TEXT;" +
+        "ALTER TABLE events ADD COLUMN venue TEXT;" +
+        "ALTER TABLE events ADD COLUMN category TEXT;",
+      );
+    }
+
     db.exec(databaseSchema);
     db.exec("COMMIT");
     return db;

@@ -4,6 +4,8 @@ import type { DatabaseSync } from "node:sqlite";
 import { issueAuthToken } from "./auth/authTokens.ts";
 import { loginUser } from "./auth/loginUser.ts";
 import { registerUser } from "./auth/registerUser.ts";
+import { requireAdmin, requireAuth } from "./auth/requireAuth.ts";
+import { createEvent, readEventInput } from "./events/createEvent.ts";
 
 function readCredentials(body: unknown): { email: string; password: string } | null {
   if (typeof body !== "object" || body === null) return null;
@@ -58,6 +60,22 @@ export function createApp(db: DatabaseSync) {
       }
       throw error;
     }
+  });
+
+  app.post("/api/events", requireAuth(db), requireAdmin, function (request, response) {
+    const input = readEventInput(request.body);
+    if (!input) {
+      response.status(400).json({ error: "Invalid event details" });
+      return;
+    }
+
+    const event = createEvent(db, input);
+    if (!event) {
+      response.status(409).json({ error: "Event code already exists" });
+      return;
+    }
+
+    response.status(201).json(event);
   });
 
   app.use(function (error: unknown, _request: Request, response: Response, next: NextFunction) {

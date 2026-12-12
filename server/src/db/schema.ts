@@ -13,10 +13,15 @@ export const databaseSchema = `
   );
   CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY,
+    code TEXT,
+    name TEXT,
+    venue TEXT,
+    category TEXT,
     starts_at TEXT NOT NULL,
     seats_remaining INTEGER NOT NULL,
     ticket_price_cents INTEGER NOT NULL
   );
+  CREATE UNIQUE INDEX IF NOT EXISTS events_code_unique ON events(code);
   CREATE TABLE IF NOT EXISTS bookings (
     id INTEGER PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id),
