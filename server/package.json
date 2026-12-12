@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch server.ts",
+    "make-admin": "node make-admin.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

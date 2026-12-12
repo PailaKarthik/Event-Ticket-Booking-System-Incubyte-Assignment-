@@ -1,11 +1,7 @@
 import { createApp } from "./src/app.ts";
-import { mkdirSync } from "node:fs";
-import { join } from "node:path";
-import { openDatabase } from "./src/db/openDatabase.ts";
+import { openAppDatabase } from "./src/db/openAppDatabase.ts";
 
-const dataDirectory = join(import.meta.dirname, "data");
-mkdirSync(dataDirectory, { recursive: true });
-const db = openDatabase(join(dataDirectory, "event-booking.sqlite"));
+const db = openAppDatabase();
 
 const app = createApp(db);
 const port = 3000;
