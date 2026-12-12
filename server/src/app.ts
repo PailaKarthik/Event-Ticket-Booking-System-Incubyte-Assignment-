@@ -6,6 +6,7 @@ import { loginUser } from "./auth/loginUser.ts";
 import { registerUser } from "./auth/registerUser.ts";
 import { requireAdmin, requireAuth } from "./auth/requireAuth.ts";
 import { createEvent, readEventInput } from "./events/createEvent.ts";
+import { findEvents, readEventFilters } from "./events/findEvents.ts";
 
 function readCredentials(body: unknown): { email: string; password: string } | null {
   if (typeof body !== "object" || body === null) return null;
@@ -60,6 +61,20 @@ export function createApp(db: DatabaseSync) {
       }
       throw error;
     }
+  });
+
+  app.get("/api/events", function (_request, response) {
+    response.json(findEvents(db));
+  });
+
+  app.get("/api/events/search", function (request, response) {
+    const filters = readEventFilters(request.query);
+    if (!filters) {
+      response.status(400).json({ error: "Invalid event filters" });
+      return;
+    }
+
+    response.json(findEvents(db, filters));
   });
 
   app.post("/api/events", requireAuth(db), requireAdmin, function (request, response) {
