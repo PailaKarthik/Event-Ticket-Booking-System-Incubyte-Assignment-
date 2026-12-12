@@ -6,6 +6,11 @@ export const databaseSchema = `
     role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin'))
   );
   CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique ON users(email);
+  CREATE TABLE IF NOT EXISTS auth_tokens (
+    token_hash TEXT PRIMARY KEY NOT NULL,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    expires_at INTEGER NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY,
     starts_at TEXT NOT NULL,
