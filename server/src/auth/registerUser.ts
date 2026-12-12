@@ -1,8 +1,26 @@
+import { randomBytes, scryptSync } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 
 export function registerUser(
-  _db: DatabaseSync,
-  _input: { email: string; password: string },
+  db: DatabaseSync,
+  input: { email: string; password: string },
 ): { id: number; email: string; role: "user" } {
-  throw new Error("Registration not implemented");
+  const email = input.email.trim().toLowerCase();
+  if (!email || !input.password) {
+    throw new Error("Email and password are required");
+  }
+
+  const salt = randomBytes(16).toString("hex");
+  const hash = scryptSync(input.password, salt, 64, {
+    N: 32768,
+    r: 8,
+    p: 3,
+    maxmem: 64 * 1024 * 1024,
+  }).toString("hex");
+
+  const result = db
+    .prepare("INSERT INTO users (email, password_hash, role) VALUES (?, ?, 'user')")
+    .run(email, salt + ":" + hash);
+
+  return { id: Number(result.lastInsertRowid), email, role: "user" };
 }

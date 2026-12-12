@@ -1,7 +1,11 @@
 export const databaseSchema = `
   CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY
+    id INTEGER PRIMARY KEY,
+    email TEXT,
+    password_hash TEXT,
+    role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin'))
   );
+  CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique ON users(email);
   CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY,
     starts_at TEXT NOT NULL,
