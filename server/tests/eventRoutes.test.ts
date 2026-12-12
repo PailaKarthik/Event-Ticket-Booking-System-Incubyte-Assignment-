@@ -97,3 +97,50 @@ test("event creation rejects fractional seats", async function () {
     expect(eventCount(db)).toBe(0);
   });
 });
+
+function seedEventsForBrowse(db: DatabaseSync) {
+  const insert = db.prepare(`
+    INSERT INTO events (code, name, venue, category, starts_at, ticket_price_cents, seats_remaining)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `);
+  insert.run("LATE", "Comedy Night", "Main Hall", "Comedy", "2099-12-02T19:00:00.000Z", 3000, 5);
+  insert.run("PAST", "Studio Live", "Main Hall", "Music", "2000-01-01T19:00:00.000Z", 1500, 5);
+  insert.run("EARLY", "Studio Live", "Riverside Theatre", "Music", "2099-12-01T19:00:00.000Z", 1500, 5);
+}
+
+test("event listing excludes past events and orders upcoming events earliest first", async function () {
+  await withEventServer(async function (url, db) {
+    seedEventsForBrowse(db);
+    const response = await fetch(url);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject([
+      { code: "EARLY", name: "Studio Live", priceCents: 1500, seats: 5 },
+      { code: "LATE", name: "Comedy Night", priceCents: 3000, seats: 5 },
+    ]);
+  });
+});
+
+const searchCases = [
+  { filter: "name", query: { name: "studio" }, expectedCodes: ["EARLY"] },
+  { filter: "venue", query: { venue: "Riverside Theatre" }, expectedCodes: ["EARLY"] },
+  { filter: "category", query: { category: "Comedy" }, expectedCodes: ["LATE"] },
+  {
+    filter: "date range",
+    query: { from: "2099-12-01T19:00:00.000Z", to: "2099-12-01T19:00:00.000Z" },
+    expectedCodes: ["EARLY"],
+  },
+  { filter: "price range", query: { minPriceCents: "3000", maxPriceCents: "3000" }, expectedCodes: ["LATE"] },
+  { filter: "combined filters", query: { venue: "Main Hall", category: "Comedy" }, expectedCodes: ["LATE"] },
+  { filter: "no matches", query: { venue: "Main Hall", category: "Music" }, expectedCodes: [] },
+] satisfies Array<{ filter: string; query: Record<string, string>; expectedCodes: string[] }>;
+
+test.each(searchCases)("event search filters by $filter", async function ({ query, expectedCodes }) {
+  await withEventServer(async function (url, db) {
+    seedEventsForBrowse(db);
+    const params = new URLSearchParams();
+    for (const [name, value] of Object.entries(query)) params.set(name, value);
+    const response = await fetch(url + "/search?" + params.toString());
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject(expectedCodes.map((code) => ({ code })));
+  });
+});
