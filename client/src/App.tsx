@@ -5,7 +5,8 @@ import { Admin } from "./Admin";
 import { Auth } from "./Auth";
 import { Bookings } from "./Bookings";
 import { Events } from "./Events";
-import { Brand, Dialog, Toast } from "./ui";
+import { Tour } from "./Tour";
+import { Brand, Toast } from "./ui";
 
 const views = ["home", "discover", "login", "register", "bookings", "admin"] as const;
 type View = (typeof views)[number];
@@ -111,9 +112,9 @@ export function App() {
   }
 
   const steps = [
-    { view: "discover" as const, icon: Compass, title: "Find your next night out", description: "Filter by event, venue, date or price. Each event shows how many tickets are available." },
-    { view: "bookings" as const, icon: Ticket, title: "Your tickets live here", description: "Open My bookings to see confirmed and cancelled tickets. Cancel a confirmed booking before the event starts." },
-    ...(session?.user.role === "admin" ? [{ view: "admin" as const, icon: Shield, title: "Meet your admin studio", description: "Create events, edit the details or release more tickets. Events with bookings are protected from deletion." }] : []),
+    { view: "discover" as const, target: "event-search", title: "Find your next night out", description: "Filter by event, venue, date or price. Each event shows how many tickets are available." },
+    { view: "bookings" as const, target: "booking-wallet", title: "Your tickets live here", description: "Open My bookings to see confirmed and cancelled tickets. Cancel a confirmed booking before the event starts." },
+    ...(session?.user.role === "admin" ? [{ view: "admin" as const, target: "create-event", title: "Meet your admin studio", description: "Create events, edit the details or release more tickets. Events with bookings are protected from deletion." }] : []),
   ];
   const step = tour !== null ? steps[tour] : undefined;
   function finishTour() {
@@ -136,9 +137,9 @@ export function App() {
       <div className="shell header-inner">
         <Brand />
         <nav className="nav" aria-label="Main navigation">
-          <a href="#discover" className={step?.view === "discover" ? "tour-target" : ""} aria-current={view === "discover" ? "page" : undefined}><Compass size={16} />Discover</a>
-          {session && <a href="#bookings" className={step?.view === "bookings" ? "tour-target" : ""} aria-current={view === "bookings" ? "page" : undefined}><Ticket size={16} />My bookings</a>}
-          {session?.user.role === "admin" && <a href="#admin" className={step?.view === "admin" ? "tour-target" : ""} aria-current={view === "admin" ? "page" : undefined}><Shield size={16} />Admin studio</a>}
+          <a href="#discover" aria-current={view === "discover" ? "page" : undefined}><Compass size={16} />Discover</a>
+          {session && <a href="#bookings" aria-current={view === "bookings" ? "page" : undefined}><Ticket size={16} />My bookings</a>}
+          {session?.user.role === "admin" && <a href="#admin" aria-current={view === "admin" ? "page" : undefined}><Shield size={16} />Admin studio</a>}
         </nav>
         <div className="header-actions">
           <button type="button" className="icon-button" aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
@@ -151,16 +152,14 @@ export function App() {
       </div>
     </header>
     <main id="main-content" tabIndex={-1} key={hash}>{content}</main>
-    <footer className="footer"><div className="shell footer-inner"><Brand /><span>Good nights start here.</span><a href="#discover">Find events <ArrowRight size={14} /></a></div></footer>
+
     {toast && <Toast {...toast} onClose={() => setToast(undefined)} />}
-    {step && tour !== null && <Dialog title={step.title} description={step.description} onClose={finishTour}>
-      <div className="tour-card"><step.icon size={28} /><span>Quick tour · {tour + 1} of {steps.length}</span></div>
-      <div className="dialog-actions"><button type="button" className="button button-quiet" onClick={finishTour}>Skip tour</button>
-        <button type="button" className="button button-primary" onClick={() => {
-          if (tour + 1 === steps.length) finishTour();
-          else { go(steps[tour + 1].view); setTour(tour + 1); }
-        }}>{tour + 1 === steps.length ? "Got it" : "Next"}<ArrowRight size={16} /></button></div>
-    </Dialog>}
+    {step && tour !== null && step.view === view && <Tour target={step.target} title={step.title}
+      description={step.description} step={tour} total={steps.length} onClose={finishTour}
+      onNext={() => {
+        if (tour + 1 === steps.length) finishTour();
+        else { go(steps[tour + 1].view); setTour(tour + 1); }
+      }} />}
   </>;
 }
 

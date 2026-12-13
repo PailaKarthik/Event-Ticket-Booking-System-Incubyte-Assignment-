@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, Ticket } from "lucide-react";
 import { api, errorText } from "./api";
 import type { Account, Session } from "./api";
+import { Spinner } from "./ui";
 
 export function Auth({ mode, onSuccess }: { mode: "login" | "register"; onSuccess: (session: Session) => void }) {
   const register = mode === "register";
@@ -47,7 +48,7 @@ export function Auth({ mode, onSuccess }: { mode: "login" | "register"; onSucces
           </label>
           {error && <p className="form-error" role="alert">{error}</p>}
           {registeredEmail && error && <p className="muted">Your account was created. You can retry signing in.</p>}
-          <button className="button button-primary button-wide" disabled={busy}>{busy ? "One moment…" : register ? "Create account" : "Sign in"}<ArrowRight size={17} /></button>
+          <button className="button button-primary button-wide" disabled={busy} aria-busy={busy}>{busy ? <><Spinner />One moment…</> : <>{register ? "Create account" : "Sign in"}<ArrowRight size={17} /></>}</button>
         </form>
         <p className="auth-switch">{register ? "Already have an account?" : "New to Ticketline?"} <a href={register ? "#login" : "#register"}>{register ? "Sign in" : "Create an account"}</a></p>
       </div>

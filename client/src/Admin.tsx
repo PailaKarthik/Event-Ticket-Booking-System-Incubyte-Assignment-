@@ -1,11 +1,14 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { CalendarDays, LayoutGrid, MapPin, Pencil, Plus, ShieldCheck, Ticket, Trash2 } from "lucide-react";
+import { CalendarDays, LayoutGrid, MapPin, Pencil, Plus, ShieldCheck, Ticket, Trash2, Users } from "lucide-react";
 import { api, errorText, eventDate, money, toMinorUnits, useResource } from "./api";
 import type { Notice, Session, TicketEvent } from "./api";
-import { Dialog, Empty, Skeletons } from "./ui";
+import { CategoryOptions } from "./categories";
+import { EventBookings } from "./EventBookings";
+import { Dialog, Empty, Skeletons, Spinner } from "./ui";
 
-type Action = { mode: "create" } | { mode: "edit" | "seats" | "delete"; event: TicketEvent };
+type AdminWriteAction = { mode: "create" } | { mode: "edit" | "seats" | "delete"; event: TicketEvent };
+type Action = AdminWriteAction | { mode: "bookings"; event: TicketEvent };
 
 export function Admin({ session, notify }: { session: Session; notify: Notice }) {
   const events = useResource<TicketEvent[]>("/events");
@@ -15,7 +18,7 @@ export function Admin({ session, notify }: { session: Session; notify: Notice })
     <div className="page-head page-head-action">
       <div><p className="eyebrow"><ShieldCheck size={16} />Organiser workspace</p><h1>Admin studio<span>.</span></h1>
         <p className="muted">Create events, update details, and manage availability.</p></div>
-      <button className="button button-primary" type="button" onClick={() => setAction({ mode: "create" })}><Plus size={18} />Create event</button>
+      <button className="button button-primary" type="button" data-tour="create-event" onClick={() => setAction({ mode: "create" })}><Plus size={18} />Create event</button>
     </div>
     <div className="admin-metrics">
       <div className="panel metric"><LayoutGrid size={20} /><div><span>Upcoming events</span><strong>{events.data?.length ?? "—"}</strong></div></div>
@@ -31,12 +34,14 @@ export function Admin({ session, notify }: { session: Session; notify: Notice })
         {events.data.map((event) => <article className="panel admin-row" key={event.id}>
           <div className="admin-event">
             <span className="eyebrow">{event.code || "Event " + event.id} <span className="admin-category">{event.category}</span></span>
-            <h3>{event.name || "Untitled event"}</h3>
+            <h3><button className="event-title-button" type="button" onClick={() => setAction({ mode: "bookings", event })}>{event.name || "Untitled event"}</button></h3>
             <div className="admin-meta"><p className="event-meta"><CalendarDays size={16} />{eventDate(event.startsAt)}</p>
               {event.venue && <p className="event-meta"><MapPin size={16} />{event.venue}</p>}</div>
           </div>
           <div className="admin-stock"><strong>{event.seats} available</strong><span>{money(event.priceCents)} per ticket</span></div>
           <div className="admin-actions">
+            <button className="button button-small button-quiet" type="button" aria-label={"View bookings for " + (event.name || "event")}
+              onClick={() => setAction({ mode: "bookings", event })}><Users size={15} />Bookings</button>
             <button className="button button-small button-quiet" type="button" onClick={() => setAction({ mode: "edit", event })}><Pencil size={15} />Edit</button>
             <button className="button button-small button-quiet" type="button" onClick={() => setAction({ mode: "seats", event })}><Plus size={15} />Add seats</button>
             <button className="icon-button destructive-icon" type="button" aria-label={"Delete " + (event.name || "event")}
@@ -44,7 +49,8 @@ export function Admin({ session, notify }: { session: Session; notify: Notice })
           </div>
         </article>)}
       </div>}
-    {action && <AdminDialog action={action} session={session} notify={notify} onClose={() => setAction(null)}
+    {action?.mode === "bookings" && <EventBookings event={action.event} session={session} onClose={() => setAction(null)} />}
+    {action && action.mode !== "bookings" && <AdminDialog action={action} session={session} notify={notify} onClose={() => setAction(null)}
       onSaved={() => { setAction(null); events.refresh(); }} />}
   </section>;
 }
@@ -56,7 +62,7 @@ function localDateInput(iso: string) {
 }
 
 function AdminDialog({ action, session, notify, onClose, onSaved }: {
-  action: Action; session: Session; notify: Notice; onClose: () => void; onSaved: () => void;
+  action: AdminWriteAction; session: Session; notify: Notice; onClose: () => void; onSaved: () => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -113,7 +119,8 @@ function AdminDialog({ action, session, notify, onClose, onSaved }: {
       {(mode === "create" || mode === "edit") && <div className="form-grid">
         <label className="span-two">Event name<input name="name" required maxLength={120} defaultValue={current?.name ?? ""} placeholder="e.g. Midnight Sessions" /></label>
         <label>Event code<input name="code" required maxLength={32} defaultValue={current?.code ?? ""} placeholder="e.g. LIVE-001" /></label>
-        <label>Category<input name="category" required maxLength={40} defaultValue={current?.category ?? ""} placeholder="e.g. Music" /></label>
+        <label>Category<select aria-label="Category" name="category" required defaultValue={current?.category ?? ""}>
+          <CategoryOptions selected={current?.category ?? ""} /></select></label>
         <label className="span-two">Venue<input name="venue" required maxLength={120} defaultValue={current?.venue ?? ""} placeholder="e.g. Main Hall" /></label>
         <label>Start date and time<input name="startsAt" required type="datetime-local" defaultValue={current ? localDateInput(current.startsAt) : ""} /></label>
         <label>Ticket price (₹)<input name="price" required type="number" min="0" step=".01" defaultValue={current ? current.priceCents / 100 : ""} placeholder="0.00" /></label>
@@ -123,8 +130,8 @@ function AdminDialog({ action, session, notify, onClose, onSaved }: {
       {error && <p className="form-error" role="alert">{error}</p>}
       <div className="dialog-actions">
         <button className="button button-quiet" type="button" disabled={busy} onClick={onClose}>Cancel</button>
-        <button className={"button " + (mode === "delete" ? "button-danger" : "button-primary")} disabled={busy}>
-          {busy ? "Working…" : mode === "edit" ? "Save changes" : mode === "delete" ? "Delete event" : titles[mode]}
+        <button className={"button " + (mode === "delete" ? "button-danger" : "button-primary")} disabled={busy} aria-busy={busy}>
+          {busy && <Spinner />}{busy ? "Working…" : mode === "edit" ? "Save changes" : mode === "delete" ? "Delete event" : titles[mode]}
         </button>
       </div>
     </form>

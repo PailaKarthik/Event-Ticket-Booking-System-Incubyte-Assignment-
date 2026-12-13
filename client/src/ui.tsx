@@ -1,6 +1,10 @@
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { ArrowRight, CalendarDays, CircleAlert, CircleCheck, Ticket, X } from "lucide-react";
+import { ArrowRight, CalendarDays, CircleAlert, CircleCheck, LoaderCircle, Ticket, X } from "lucide-react";
+
+export function Spinner() {
+  return <LoaderCircle size={17} className="spinner" aria-hidden="true" />;
+}
 
 export function Brand() {
   return <a className="brand" href="#home" aria-label="Ticketline home">

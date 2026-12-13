@@ -1,17 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowRight, CalendarDays, MapPin, Minus, Plus, Search, SlidersHorizontal, Ticket } from "lucide-react";
 import { api, ApiError, errorText, eventDate, money, toMinorUnits, useResource } from "./api";
 import type { Notice, Session, TicketEvent } from "./api";
-import { artFor, Dialog, Empty, Skeletons } from "./ui";
+import { CategoryOptions } from "./categories";
+import { artFor, Dialog, Empty, Skeletons, Spinner } from "./ui";
 
 export function Events({ initialCategory, session, notify, onSignIn }: { initialCategory: string; session: Session | null; notify: Notice; onSignIn: () => void }) {
   const [search, setSearch] = useState(() => initialCategory ? new URLSearchParams({ category: initialCategory }).toString() : "");
   const [filtersOpen, setFiltersOpen] = useState(Boolean(initialCategory));
   const [formKey, setFormKey] = useState(0);
   const [filterError, setFilterError] = useState("");
+  const [searchPending, setSearchPending] = useState(false);
   const [selected, setSelected] = useState<TicketEvent | null>(null);
   const events = useResource<TicketEvent[]>(search ? "/events/search?" + search : "/events");
+  const applied = new URLSearchParams(search);
+  const filterCount = [...applied.keys()].filter((key) => key !== "name").length;
+
+  useEffect(function () { if (!events.loading) setSearchPending(false); }, [events.loading]);
 
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,7 +41,10 @@ export function Events({ initialCategory, session, notify, onSignIn }: { initial
       if (minimum !== undefined && maximum !== undefined && minimum > maximum) throw new Error("The maximum price must be at least the minimum price.");
       if (minimum !== undefined) params.set("minPriceCents", String(minimum));
       if (maximum !== undefined) params.set("maxPriceCents", String(maximum));
-      setSearch(params.toString());
+      const next = params.toString();
+      setSearchPending(true);
+      if (next === search) events.refresh();
+      else setSearch(next);
     } catch (error) { setFilterError(errorText(error)); }
   }
 
@@ -50,19 +59,29 @@ export function Events({ initialCategory, session, notify, onSignIn }: { initial
     <div className="page-head"><p className="eyebrow">The events calendar</p><h1>Discover events<span>.</span></h1>
       <p className="muted">Find something worth going out for.</p></div>
     <form className="panel filters" key={formKey} onSubmit={applyFilters} aria-label="Search events">
-      <div className="search-bar">
+      <div className="search-bar" data-tour="event-search">
         <label className="search-field"><Search size={19} /><span className="sr-only">Event name</span><input name="name" placeholder="Search event name" /></label>
+        <label className="category-field"><span className="sr-only">Category</span><select aria-label="Category" name="category" defaultValue={formKey === 0 ? initialCategory : ""}>
+          <CategoryOptions filter /></select></label>
         <button type="button" className="button button-quiet filter-toggle" aria-expanded={filtersOpen} aria-controls="advanced-filters"
-          onClick={() => setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={17} />Filters</button>
-        <button className="button button-primary">Search<ArrowRight size={16} /></button>
+          onClick={() => setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={17} />Filters{filterCount > 0 && <span className="filter-count">{filterCount}</span>}</button>
+        <button className="button button-primary" disabled={searchPending} aria-busy={searchPending}>
+          {searchPending ? <><Spinner />Searching…</> : <>Search<ArrowRight size={16} /></>}</button>
       </div>
-      <div id="advanced-filters" className="filter-grid" hidden={!filtersOpen}>
-        <label>Venue<input name="venue" placeholder="e.g. Main Hall" /></label>
-        <label>Category<input name="category" defaultValue={formKey === 0 ? initialCategory : ""} placeholder="e.g. Music" /></label>
-        <label>From date<input name="from" type="date" /></label>
-        <label>To date<input name="to" type="date" /></label>
-        <label>Minimum price (₹)<input name="min" type="number" min="0" step=".01" placeholder="0" /></label>
-        <label>Maximum price (₹)<input name="max" type="number" min="0" step=".01" placeholder="Any" /></label>
+      <div id="advanced-filters" className="filter-drawer" hidden={!filtersOpen}>
+        <div className="filter-title"><div><h3>Refine your search</h3><p className="muted">Narrow results by location, dates and price.</p></div>
+          <button className="button button-small button-quiet" type="button" onClick={clearFilters}>Reset fields</button></div>
+        <div className="filter-grid">
+          <label className="filter-venue">Venue<input name="venue" placeholder="e.g. Main Hall" /></label>
+          <fieldset><legend>Date range</legend><div className="filter-pair">
+            <label>From date<input name="from" type="date" /></label>
+            <label>To date<input name="to" type="date" /></label>
+          </div></fieldset>
+          <fieldset><legend>Ticket price</legend><div className="filter-pair">
+            <label>Min (₹)<input aria-label="Minimum price (₹)" name="min" type="number" min="0" step=".01" placeholder="0" /></label>
+            <label>Max (₹)<input aria-label="Maximum price (₹)" name="max" type="number" min="0" step=".01" placeholder="Any" /></label>
+          </div></fieldset>
+        </div>
       </div>
       {filterError && <p className="form-error" role="alert">{filterError}</p>}
     </form>
@@ -146,7 +165,7 @@ function BookingDialog({ event, session, notify, onClose, refresh }: {
       </div>
       <div className="dialog-total"><span>Booking total</span><strong>{valid ? money(event.priceCents * tickets) : "—"}</strong></div>
       {error && <p className="form-error" role="alert">{error}</p>}
-      <button className="button button-primary button-wide" disabled={!valid || busy}><Ticket size={18} />{busy ? "Booking…" : "Confirm booking"}</button>
+      <button className="button button-primary button-wide" disabled={!valid || busy} aria-busy={busy}>{busy ? <Spinner /> : <Ticket size={18} />}{busy ? "Booking…" : "Confirm booking"}</button>
     </form>
   </Dialog>;
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CalendarDays, MapPin, Ticket } from "lucide-react";
 import { api, errorText, eventDate, money, useResource } from "./api";
 import type { Booking, Notice, Session } from "./api";
-import { Dialog, Empty, Skeletons, TextLink } from "./ui";
+import { Dialog, Empty, Skeletons, Spinner, TextLink } from "./ui";
 
 export function Bookings({ session, notify }: { session: Session; notify: Notice }) {
   const bookings = useResource<Booking[]>("/bookings/me", session.token);
@@ -22,7 +22,7 @@ export function Bookings({ session, notify }: { session: Session; notify: Notice
   }
 
   return <section className="shell section">
-    <div className="page-head"><p className="eyebrow">Your ticket wallet</p><h1>My bookings<span>.</span></h1>
+    <div className="page-head" data-tour="booking-wallet"><p className="eyebrow">Your ticket wallet</p><h1>My bookings<span>.</span></h1>
       <p className="muted">Upcoming plans and your booking history in one place.</p></div>
     {bookings.loading ? <Skeletons label="Loading bookings" rows /> : bookings.error ?
       <Empty title="Couldn't load bookings" description={bookings.error} error><button className="button" type="button" onClick={bookings.refresh}>Try again</button></Empty> :
@@ -45,7 +45,7 @@ export function Bookings({ session, notify }: { session: Session; notify: Notice
     {selected && <Dialog title="Cancel this booking?" description="Your tickets will be released and the booking will stay in your history." onClose={() => { if (!busy) setSelected(null); }}>
       <div className="dialog-actions">
         <button className="button button-quiet" type="button" disabled={busy} onClick={() => setSelected(null)}>Keep tickets</button>
-        <button className="button button-danger" type="button" disabled={busy} onClick={cancel}>{busy ? "Cancelling…" : "Confirm cancellation"}</button>
+        <button className="button button-danger" type="button" disabled={busy} onClick={cancel} aria-busy={busy}>{busy && <Spinner />}{busy ? "Cancelling…" : "Confirm cancellation"}</button>
       </div>
     </Dialog>}
   </section>;

@@ -65,14 +65,9 @@ h3 { font-size: 1.38rem }
 .nav { display: flex; gap: 6px; flex-wrap: wrap }
 .nav a { color: var(--muted); font-size: .85rem; font-weight: 635; text-decoration: none; padding: 8px 10px; border-radius: 9px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); background: var(--surface-alt) }
-.nav a.tour-target { outline: 2px solid var(--ring); background: var(--surface-alt) }
 .header-actions { display: flex; align-items: center; gap: 7px }
 .header-actions .icon-button { background: transparent; border-color: transparent }
 .header-actions .icon-button:hover { background: var(--surface-alt) }
-.footer { border-top: 1px solid var(--line); color: var(--muted); margin-top: 22px }
-.footer-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; flex-wrap: wrap }
-.footer .brand { font-size: 1.17rem }.footer .brand-mark { width: 29px; height: 29px }.footer span { font-size: .88rem }
-.footer a:not(.brand) { color: var(--text); display: inline-flex; align-items: center; gap: 7px; font-size: .86rem; text-decoration: none }
 .hero { isolation: isolate; position: relative; overflow: hidden; border-radius: clamp(20px, 3vw, 35px); min-height: clamp(440px, 48vw, 580px); background: var(--hero); color: #fff; display: grid; align-items: center; box-shadow: var(--shadow) }
 .hero-copy { z-index: 2; padding: clamp(30px, 5.3vw, 78px); position: relative; max-width: 720px }
 .hero-label { color: #e7ecdb; background: #161223b8; padding: 8px 12px; border: 1px solid #fff4; border-radius: 999px; margin-bottom: 24px }

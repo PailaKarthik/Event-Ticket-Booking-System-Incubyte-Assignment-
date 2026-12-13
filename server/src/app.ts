@@ -8,6 +8,7 @@ import { requireAdmin, requireAuth } from "./auth/requireAuth.ts";
 import { bookTickets } from "./bookings/bookTickets.ts";
 import { cancelBooking } from "./bookings/cancelBooking.ts";
 import { listBookings } from "./bookings/listBookings.ts";
+import { listEventBookings } from "./bookings/listEventBookings.ts";
 import { createEvent, readEventDetails, readEventInput } from "./events/createEvent.ts";
 import { addEventSeats, deleteEvent, updateEvent } from "./events/manageEvents.ts";
 import { findEvents, readEventFilters } from "./events/findEvents.ts";
@@ -100,6 +101,22 @@ export function createApp(db: DatabaseSync) {
     }
 
     response.status(201).json(event);
+  });
+
+  app.get("/api/events/:id/bookings", requireAuth(db), requireAdmin, function (request, response) {
+    const id = readEventId(request.params.id);
+    if (id === null) {
+      response.status(400).json({ error: "Event ID must be a positive integer" });
+      return;
+    }
+
+    const bookings = listEventBookings(db, id);
+    if (bookings === null) {
+      response.status(404).json({ error: "Event not found" });
+      return;
+    }
+
+    response.set("Cache-Control", "no-store").json(bookings);
   });
 
   app.put("/api/events/:id", requireAuth(db), requireAdmin, function (request, response) {
