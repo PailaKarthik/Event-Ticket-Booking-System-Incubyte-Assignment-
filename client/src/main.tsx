@@ -1,3 +1,5 @@
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/inter";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

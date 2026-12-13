@@ -1,1 +1,101 @@
 @import "tailwindcss";
+@import "./theme.css";
+
+.page-head { margin-bottom: clamp(21px, 4vw, 37px) }
+.page-head h1 { font-size: clamp(2.65rem, 7vw, 5.35rem); margin: 5px 0 8px; letter-spacing: -.05em }
+.page-head h1 span { color: var(--accent-text) }
+.page-head-action { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap }
+.filters { padding: 13px; box-shadow: var(--shadow) }
+.search-bar { display: grid; grid-template-columns: minmax(115px, 1fr) auto auto; gap: 8px }
+.search-field { display: flex; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 11px; padding-left: 12px; color: var(--muted) }
+.search-field input { border: 0; background: transparent; font-weight: 450 }
+.filter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 13px }
+.filter-grid[hidden] { display: none }
+.results-head { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 14px; margin: 29px 0 14px }
+.results-head h2 { font-size: clamp(1.46rem, 3vw, 2rem) }
+.results-head .button { margin-left: auto }
+.results-head .muted { font-size: .82rem }
+.event-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px }
+.event-card { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); min-width: 0; transition: transform .22s }
+.event-card:hover { transform: translateY(-3px) }
+.event-picture { aspect-ratio: 16 / 9; background: var(--surface-alt); position: relative }
+.event-picture img { height: 100%; object-fit: cover }
+.picture-tag { text-transform: uppercase; letter-spacing: .11em; font-size: .64rem; font-weight: 750; position: absolute; top: 12px; left: 12px; max-width: calc(100% - 24px); overflow-wrap: anywhere; background: #151320db; color: #fff; border: 1px solid #fff4; padding: 5px 8px; border-radius: 999px }
+.event-copy { padding: 17px; display: flex; flex-direction: column; min-width: 0 }
+.event-copy h3, .booking-title h2, .admin-event h3 { overflow-wrap: anywhere }
+.event-copy h3 { margin-bottom: 8px }
+.event-meta { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; line-height: 1.38; margin-block: 3px }
+.event-card-footer { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: end; gap: 8px; flex-wrap: wrap }
+.event-card-footer strong, .booking-total strong { font: 680 1.3rem var(--display); display: block }.event-card-footer small, .booking-total span,.admin-stock span { color: var(--muted); font-size: .78rem }
+.empty { text-align: center; border: 1px dashed var(--line); background: var(--surface); border-radius: 18px; padding: clamp(20px, 5vw, 45px) 16px; display: grid; justify-items: center; gap: 9px }
+.empty p { color: var(--muted); max-width: 48ch }
+.empty .button, .empty .text-link { margin-top: 6px }
+.empty-icon, .booking-icon { display: grid; place-items: center; border-radius: 13px; width: 46px; height: 46px; background: var(--surface-alt); color: var(--accent-text) }
+.skeleton { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; animation: pulse 1.25s ease-in-out infinite alternate }
+.skeleton-picture { aspect-ratio: 16/9; background: var(--surface-alt) }
+.skeleton-copy { display: grid; gap: 8px; padding: 17px }
+.skeleton-copy i { height: 11px; width: 70%; border-radius: 8px; background: var(--surface-alt) }
+.skeleton-copy i:nth-child(2) { width: 46% }.skeleton-copy i:nth-child(3) { width: 55% }.skeleton-row .skeleton-copy { padding: 20px }
+@keyframes pulse { to { opacity: .55 } }
+.booking-row, .admin-row { display: flex; gap: 15px; align-items: center; padding: 16px; flex-wrap: wrap }
+.booking-copy, .admin-event { flex: 1 1 210px; min-width: 0 }
+.booking-title { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px }
+.booking-title h2 { font-size: 1.37rem }
+.booking-total, .admin-stock { display: grid; min-width: 96px }
+.status { padding: 3px 9px; font-size: .7rem; border-radius: 999px; font-weight: 700; text-transform: capitalize }
+.confirmed { color: var(--positive); background: var(--positive-bg) }.cancelled { color: var(--muted); background: var(--surface-alt) }
+.admin-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.metric { padding: 14px 17px; display: flex; align-items: center; gap: 13px }
+.metric svg { color: var(--accent-text) }.metric span { display: block; color: var(--muted); font-size: .85rem }.metric strong { display: block; font: 680 2rem/1.2 var(--display) }
+.admin-row h3 { margin: 4px 0 }
+.admin-category { color: var(--muted); letter-spacing: .04em; font-size: .67rem }
+.admin-meta, .admin-actions { display: flex; gap: 7px 12px; align-items: center; flex-wrap: wrap }.admin-actions { gap: 6px }.destructive-icon { color: var(--danger); width: 39px; min-width: 39px; height: 39px }
+.form { margin-top: 15px; gap: 13px }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px }.span-two { grid-column: 1 / -1 }
+.form-error { background: var(--danger-bg); color: var(--danger); border-radius: 10px; padding: 9px 11px; font-size: .86rem; margin-top: 6px; overflow-wrap: anywhere }
+dialog { box-sizing: border-box; position: fixed; inset: 0; margin: auto; width: min(calc(100% - 28px), 520px); max-height: calc(100dvh - 28px); max-width: none; overflow: auto; border: 1px solid var(--line); border-radius: 21px; color: var(--text); background: var(--surface); box-shadow: var(--shadow-lg); padding: 0 }
+dialog[open] { animation: lift .2s ease-out }
+dialog::backdrop { background: #14132399; backdrop-filter: blur(1px) }
+.dialog-content { padding: clamp(16px, 4vw, 25px); position: relative }
+.dialog-content h2 { font-size: 1.75rem; padding-right: 44px; margin-bottom: 6px }.dialog-content .muted { font-size: .9rem }
+.close { position: absolute; right: 10px; top: 10px; width: 36px; height: 36px; min-width: 36px; background: transparent; border-color: transparent }
+.dialog-actions { display: flex; justify-content: end; gap: 7px; margin-top: 15px; flex-wrap: wrap }
+.dialog-total,.quantity-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap }
+.dialog-total { border-top: 1px solid var(--line); padding-top: 12px }.dialog-total strong { font: 690 1.62rem var(--display) }
+.quantity { display: flex; gap: 4px; align-items: center }
+.quantity input { width: 65px; text-align: center; min-height: 42px; padding: 5px; appearance: textfield }
+.quantity input::-webkit-inner-spin-button { appearance: none }
+.tour-card { color: var(--accent-text); background: var(--surface-alt); min-height: 80px; border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 13px; font-weight: 700; margin-top: 13px }
+.toast { position: fixed; inset: auto 18px 18px auto; z-index: 30; width: min(calc(100% - 36px), 390px); display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: var(--shadow-lg); animation: lift .2s ease-out; font-size: .88rem }
+.toast span { flex: 1 }.toast .icon-button { min-width: 33px; width: 33px; height: 33px; border-color: transparent }.toast-success>svg { color: var(--positive) }.toast-error>svg { color: var(--danger) }
+@keyframes lift { from { opacity: 0; transform: translateY(8px) } }
+
+@media(max-width: 900px) {
+  .shell { width: calc(100% - 40px) }
+  .header-inner { gap: 12px }.nav a { padding-inline: 8px }
+  .event-grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@media(max-width: 640px) {
+  .shell { width: calc(100% - 28px) }
+  .header-inner { grid-template-columns: 1fr auto; min-height: 0; gap: 6px 8px; padding-block: 8px }
+  .header .brand { font-size: 1.28rem }.header .brand-mark { width: 31px; height: 31px }.header-actions { gap: 3px }
+  .header-actions .icon-button { width: 36px; min-width: 36px; height: 38px }
+  .header .nav { grid-row: 2; grid-column: 1/-1; width: 100%; gap: 3px }.nav a { font-size: .75rem; padding: 6px 7px }
+  .hero { min-height: 470px; align-items: end }.hero-copy { padding: 25px 18px }.hero h1 { font-size: clamp(3.1rem, 14vw, 5.5rem) }
+  .hero-art { inset: 0 }.hero-art img { object-position: 62% center }.hero::after { background: linear-gradient(0deg,#121128 4%,#121128da 27%,#12112831 75%) }
+  .hero-actions { margin-top: 21px }.hero-actions .button { padding-inline: 11px }
+  .genre-list { grid-template-columns: 1fr; gap: 8px }.genre { grid-template-columns: 76px 1fr }.genre img { min-height: 45px }
+  .auth-layout { grid-template-columns: 1fr }.auth-art { display: none }
+  .filter-grid { grid-template-columns: repeat(2, minmax(0,1fr)) }.search-bar { grid-template-columns: 1fr auto auto }.filters { padding: 8px }
+  .search-bar .button { padding-inline: 9px; gap: 4px }.search-bar .button-primary svg { display: none }
+  .event-grid { grid-template-columns: 1fr; gap: 12px }.event-card-footer { flex-wrap: nowrap }
+  .admin-actions { width: 100% }.booking-row, .admin-row { gap: 10px }
+}
+@media(max-width: 360px) {
+  .filter-toggle svg, .logout svg { display: none }
+  .form-grid { gap: 7px }
+  .form-grid label { grid-column: 1 / -1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important }
+}
