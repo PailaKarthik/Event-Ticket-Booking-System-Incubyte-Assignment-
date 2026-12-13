@@ -1,12 +1,31 @@
-# Ticketline
+<div align="center">
+  <p><strong>INCUBYTE SOFTWARE CRAFTSPERSON TAKE-HOME</strong></p>
+  <h1>&#127903; Ticketline</h1>
+  <p><strong>Find your next event. Book with confidence.</strong></p>
+  <p>Discover live events, reserve tickets, and manage bookings. One app for attendees and organisers.</p>
+  <p>
+    <kbd>React + TypeScript</kbd>
+    <kbd>Express + SQLite</kbd>
+    <kbd>Vitest: 63 passed</kbd>
+  </p>
+  <p>
+    <a href="#quick-start">Quick start</a> &nbsp;&middot;&nbsp;
+    <a href="#reviewer-walkthrough">Reviewer demo</a> &nbsp;&middot;&nbsp;
+    <a href="#product-preview">Screenshots</a> &nbsp;&middot;&nbsp;
+    <a href="docs/test-report.md">Test report</a> &nbsp;&middot;&nbsp;
+    <a href="#my-ai-usage">My AI Usage</a>
+  </p>
+  <p>
+    <img src="client/public/art/music.svg" alt="Music category illustration" width="152">
+    <img src="client/public/art/theatre.svg" alt="Theatre category illustration" width="152">
+    <img src="client/public/art/sports.svg" alt="Sports category illustration" width="152">
+  </p>
+</div>
 
-**An event ticket booking system built for the Incubyte Software Craftsperson take-home.**
+---
 
-Find an event, reserve tickets, and manage bookings. Admins can publish events, update availability, and see who booked. SQLite is the source of truth when multiple buyers try to book the same remaining tickets.
-
-[Quick start](#quick-start) · [Reviewer walkthrough](#reviewer-walkthrough) · [Test report](docs/test-report.md) · [My AI Usage](#my-ai-usage)
-
-<img src="docs/screenshots/discover.png" alt="Ticketline landing page with illustrated event categories" width="900">
+> [!NOTE]
+> **The key booking rule:** If two people each request 3 of the last 5 tickets, one booking succeeds, one gets a conflict, and 2 tickets remain. SQLite decides at booking time, even if both screens showed 5.
 
 ## Quick start
 
@@ -14,7 +33,7 @@ Use **Node.js 24** (verified on **24.13.0**) and npm. There are no API keys, def
 
 From the repository root, open **two terminals** and keep both running:
 
-**Terminal 1: Express API**
+**&#9881; Terminal 1: Express API**
 
 ```sh
 cd server
@@ -22,7 +41,7 @@ npm ci
 npm run dev
 ```
 
-**Terminal 2: React app**
+**&#128187; Terminal 2: React app**
 
 ```sh
 cd client
@@ -48,11 +67,23 @@ Open **[http://127.0.0.1:5173](http://127.0.0.1:5173)**. Vite forwards `/api` re
 4. **Check both sides.** In Admin studio, select the event or its **Bookings** button. The roster shows the buyer, quantity, booking time, total, and status. The dashboard counts confirmed tickets and recorded booking value, not payment revenue.
 5. **Cancel before the event starts.** Cancel from the customer's **My bookings**. Availability returns to **5**. Refresh Admin studio: its confirmed total drops, while the cancelled booking still appears in the roster.
 
-<img src="docs/screenshots/admin-studio.png" alt="Admin studio showing booking analytics, event management, and Upcoming and Past tabs" width="900">
+## Product preview
+
+<details open>
+<summary>&#127915; <strong>Discover events</strong> · Illustrated categories and a quick path to booking</summary>
+<br>
+<img src="docs/screenshots/discover.png" alt="Ticketline landing page with illustrated event categories" width="760">
+</details>
+
+<details>
+<summary>&#128202; <strong>Admin studio</strong> · Booking metrics and separate Upcoming and Past event views</summary>
+<br>
+<img src="docs/screenshots/admin-studio.png" alt="Admin studio showing booking analytics, event management, and Upcoming and Past tabs" width="760">
+</details>
 
 ## What the app covers
 
-| Customer | Admin |
+| &#127915; Attendee | &#128736; Admin |
 | --- | --- |
 | Register and sign in | Create, edit, and delete events; add seats |
 | Search upcoming events by name or venue; filter by category, date, and price | Separate upcoming and past events |
@@ -64,9 +95,9 @@ The responsive UI has light and dark modes and a first-sign-in tour that highlig
 ## How it works
 
 - **React, Vite, TypeScript and Tailwind CSS** power the client. **Node.js, Express, TypeScript and built-in SQLite** power the API. **Vitest** runs the test suite.
-- **The server enforces permissions.** Signup creates a regular user. Admin routes check the authenticated role, and customers can only access or cancel their own bookings. Passwords use salted scrypt hashes, and the database stores hashes of expiring session tokens.
-- **Booking and inventory change together.** A short SQLite write transaction checks availability, updates the count, and saves the booking. If any step fails, none of those changes are kept. When two users each request 3 of the last 5 tickets, one booking succeeds, the other receives `409 Conflict`, and 2 tickets remain.
-- **Cancellation returns inventory once.** The booking status and inventory update occur in the same transaction. Event price edits do not rewrite the amount recorded on existing bookings.
+- **&#128274; Permissions are enforced on the server.** Signup creates a regular user. Admin routes check the authenticated role, and customers can only access or cancel their own bookings. Passwords use salted scrypt hashes, and the database stores hashes of expiring session tokens.
+- **&#9889; Booking and inventory change together.** A short SQLite write transaction checks availability, updates the count, and saves the booking. If any step fails, none of those changes are kept. When two users each request 3 of the last 5 tickets, one booking succeeds, the other receives `409 Conflict`, and 2 tickets remain.
+- **&#8634; Cancellation returns inventory once.** The booking status and inventory update occur in the same transaction. Event price edits do not rewrite the amount recorded on existing bookings.
 - **Scope:** Bookings are by quantity rather than numbered seat. There is no payment gateway or temporary payment hold. The competing-request test verifies correctness on one server instance; it is not a throughput benchmark.
 
 | Path | What lives there |
@@ -89,7 +120,10 @@ cd ../client
 npm run build
 ```
 
-**Last verified: 63 tests across 11 files passed, plus the server type check and client production build.** Tests use isolated SQLite databases and do not touch the app database. See the [test report](docs/test-report.md) for the cases covered and what was checked manually.
+> [!TIP]
+> **Last verified:** 63 tests across 11 files passed. The server type check and client production build also passed.
+
+Tests use isolated SQLite databases and do not touch the app database. See the [test report](docs/test-report.md) for the cases covered and what was checked manually.
 
 ## My AI Usage
 
