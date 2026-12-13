@@ -66,7 +66,9 @@ export function TextLink({ children, href }: { children: ReactNode; href: string
 }
 
 export function artFor(category: string) {
-  const value = category.toLowerCase();
+  const value = category.trim().toLowerCase();
+  if (value === "theatre" || value === "sports" || value === "workshops" || value === "festivals" || value === "other") return value;
+  if (value === "food & drink") return "food";
   if (/music|concert|festival|live|dj|band/.test(value)) return "music";
   if (/comedy|stand.?up|improv/.test(value)) return "comedy";
   if (/tech|business|workshop|conference/.test(value)) return "tech";

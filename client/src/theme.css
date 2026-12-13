@@ -79,13 +79,6 @@ h3 { font-size: 1.38rem }
 .hero-art { position: absolute; z-index: -1; inset: 0 0 0 12% }
 .hero-art img { height: 100%; object-fit: cover; object-position: 57% center }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, #121128 0%, #121128f3 19%, #12112898 39%, #12112800 73%) }
-.landing-bottom { padding-top: clamp(24px, 5vw, 56px); display: grid; gap: 20px }
-.landing-bottom h2 { margin-top: 7px }
-.genre-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 15px }
-.genre { text-decoration: none; color: var(--text); border: 1px solid var(--line); border-radius: 15px; background: var(--surface); overflow: hidden; display: grid; grid-template-columns: 82px 1fr; align-items: center; transition: border-color .18s, transform .18s }
-.genre:hover { border-color: var(--ring); transform: translateY(-2px) }
-.genre img { height: 100%; min-height: 62px; object-fit: cover }
-.genre span { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 8px 12px; font-weight: 670; font-size: .87rem }
 .auth-wrap { max-width: 1040px }.auth-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 16px; margin-top: 18px }
 .auth-form { padding: clamp(23px, 5vw, 52px); box-shadow: var(--shadow) }
 .auth-form .eyebrow { display: flex; margin: 15px 0 7px }

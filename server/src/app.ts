@@ -9,6 +9,7 @@ import { bookTickets } from "./bookings/bookTickets.ts";
 import { cancelBooking } from "./bookings/cancelBooking.ts";
 import { listBookings } from "./bookings/listBookings.ts";
 import { listEventBookings } from "./bookings/listEventBookings.ts";
+import { listAdminEvents } from "./events/listAdminEvents.ts";
 import { createEvent, readEventDetails, readEventInput } from "./events/createEvent.ts";
 import { addEventSeats, deleteEvent, updateEvent } from "./events/manageEvents.ts";
 import { findEvents, readEventFilters } from "./events/findEvents.ts";
@@ -101,6 +102,10 @@ export function createApp(db: DatabaseSync) {
     }
 
     response.status(201).json(event);
+  });
+
+  app.get("/api/admin/events", requireAuth(db), requireAdmin, function (_request, response) {
+    response.set("Cache-Control", "no-store").json(listAdminEvents(db));
   });
 
   app.get("/api/events/:id/bookings", requireAuth(db), requireAdmin, function (request, response) {

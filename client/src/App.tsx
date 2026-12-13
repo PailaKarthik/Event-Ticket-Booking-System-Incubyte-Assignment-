@@ -4,6 +4,7 @@ import type { Notice, Session } from "./api";
 import { Admin } from "./Admin";
 import { Auth } from "./Auth";
 import { Bookings } from "./Bookings";
+import { CategoryDirectory } from "./CategoryDirectory";
 import { Events } from "./Events";
 import { Tour } from "./Tour";
 import { Brand, Toast } from "./ui";
@@ -168,20 +169,13 @@ function Landing({ signedIn }: { signedIn: boolean }) {
     <section className="hero">
       <div className="hero-copy">
         <span className="eyebrow hero-label"><span />The live events edit</span>
-        <h1>Make a<br />night of it<span>.</span></h1>
-        <p>Discover live events, grab your tickets, and keep every plan in one place.</p>
+        <h1>Find your<br />next event<span>.</span></h1>
+        <p>Browse concerts, comedy, sports and more. Book tickets and manage them in one place.</p>
         <div className="hero-actions"><a className="button button-primary" href="#discover">Explore events<ArrowRight size={18} /></a>
           {!signedIn && <a className="button button-hero-secondary" href="#register">Create an account</a>}</div>
       </div>
       <div className="hero-art" aria-hidden="true"><img src="/art/hero.svg" alt="" fetchPriority="high" /></div>
     </section>
-    <section className="landing-bottom" aria-label="How Ticketline works">
-      <div><span className="eyebrow">Find your crowd</span><h2>Something for every kind of night.</h2></div>
-      <div className="genre-list">
-        <a className="genre" href="#discover?category=Music"><img src="/art/music.svg" alt="" /><span>Live music <ArrowRight size={16} /></span></a>
-        <a className="genre" href="#discover?category=Comedy"><img src="/art/comedy.svg" alt="" /><span>Comedy <ArrowRight size={16} /></span></a>
-        <a className="genre" href="#discover?category=Arts"><img src="/art/arts.svg" alt="" /><span>Arts & culture <ArrowRight size={16} /></span></a>
-      </div>
-    </section>
+    <CategoryDirectory />
   </div>;
 }
