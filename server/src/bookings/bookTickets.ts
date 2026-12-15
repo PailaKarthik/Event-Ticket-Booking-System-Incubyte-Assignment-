@@ -9,6 +9,10 @@ export function bookTickets(
   if (!Number.isSafeInteger(quantity) || quantity < 1) {
     throw new Error("Quantity must be a positive integer");
   }
+  if(quantity > 5){
+    throw new Error("Tickets are limited to 5 only");
+  }
+
 
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -20,9 +24,11 @@ export function bookTickets(
       throw new Error("Event not found");
     }
 
+
     if (Date.parse(event.starts_at) <= Date.now()) {
       throw new Error("Event has already started");
     }
+
 
     const update = db
       .prepare(

@@ -205,6 +205,9 @@ export function createApp(db: DatabaseSync) {
           case "Not enough seats available":
             response.status(409).json({ error: error.message });
             return;
+          case "Tickets are limited to 5 only":
+            response.status(400).json({error : error.message});
+            return;
         }
       }
       throw error;

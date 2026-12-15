@@ -5,6 +5,7 @@ import { expect, test } from "vitest";
 import { createApp } from "../src/app.ts";
 import { issueAuthToken } from "../src/auth/authTokens.ts";
 import { openDatabase } from "../src/db/openDatabase.ts";
+import { error } from "node:console";
 
 async function withBookingServer(run: (url: string, db: DatabaseSync) => Promise<void>) {
   const db = openDatabase(":memory:");
@@ -14,7 +15,9 @@ async function withBookingServer(run: (url: string, db: DatabaseSync) => Promise
     db.exec(`
       INSERT INTO events (id, starts_at, seats_remaining, ticket_price_cents)
       VALUES (1, '2099-12-01T19:00:00.000Z', 5, 1500),
-             (2, '2000-01-01T19:00:00.000Z', 5, 1500)
+             (2, '2000-01-01T19:00:00.000Z', 5, 1500),
+             (3, '2099-03-01T19:00:00.000Z', 50, 1500)
+             
     `);
     await new Promise<void>(function (resolve, reject) {
       server.once("error", reject);
@@ -106,6 +109,14 @@ test("only one of two users can book three of the five remaining seats", async f
     ]);
   });
 });
+
+test.only("limiting the booking seats to a 5", async () => {
+  await withBookingServer(async function (url, db) {
+    const firstToken = issueAuthToken(db, 1);
+    const response = await postBooking(url , 3, {tickets : 10} , firstToken);
+    expect(response.status).toBe(400);
+  });
+})
 
 function getMyBookings(url: string, token?: string) {
   return fetch(new URL("/api/bookings/me", url), {
